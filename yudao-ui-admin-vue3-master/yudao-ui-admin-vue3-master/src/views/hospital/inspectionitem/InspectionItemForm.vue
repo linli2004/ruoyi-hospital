@@ -15,7 +15,10 @@
       </el-form-item>
       <el-form-item label="检验类型" prop="itemType">
         <el-select v-model="formData.itemType" placeholder="请选择检验类型">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="常规检验" value="常规检验" />
+          <el-option label="生化检验" value="生化检验" />
+          <el-option label="免疫检验" value="免疫检验" />
+          <el-option label="病理检验" value="病理检验" />
         </el-select>
       </el-form-item>
       <el-form-item label="检验费用" prop="itemPrice">
@@ -26,7 +29,8 @@
       </el-form-item>
       <el-form-item label="状态 0启用 1禁用" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">启用</el-radio>
+          <el-radio :value="1">禁用</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">

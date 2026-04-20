@@ -21,7 +21,8 @@
       </el-form-item>
       <el-form-item label="医嘱类型 0长期 1临时" prop="adviceType">
         <el-select v-model="formData.adviceType" placeholder="请选择医嘱类型 0长期 1临时">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="长期" :value="0" />
+          <el-option label="临时" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="医嘱内容" prop="adviceContent">
@@ -45,7 +46,10 @@
       </el-form-item>
       <el-form-item label="状态 0待执行 1执行中 2终止 3作废" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">待执行</el-radio>
+          <el-radio :value="1">执行中</el-radio>
+          <el-radio :value="2">终止</el-radio>
+          <el-radio :value="3">作废</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="执行护士ID" prop="executeUserId">

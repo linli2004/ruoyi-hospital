@@ -8,75 +8,76 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 閼筋垰鎼?DO
+ * 闁肩瓔鍨伴幖?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_drug")
-@KeySequence("biz_drug_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_drug_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class DrugDO extends TenantBaseDO {
+public class DrugDO extends HospitalTenantBaseDO {
 
     /**
-     * 閼筋垰鎼D
+     * 闁肩瓔鍨伴幖顪廌
      */
     @TableId
     private Long drugId;
     /**
-     * 閼筋垰鎼х紓鏍у娇
+     * 闁肩瓔鍨伴幖褏绱撻弽褍濞?
      */
     private String drugNo;
     /**
-     * 閼筋垰鎼ч崥宥囆?     */
+     * 闁肩瓔鍨伴幖褔宕ュ鍥?     */
     private String drugName;
     /**
-     * 閼筋垰鎼х憴鍕壐
+     * 闁肩瓔鍨伴幖褏鎲撮崟顒傚
      */
     private String specification;
     /**
-     * 閻㈢喍楠囬崢鍌氼啀
+     * 闁汇垻鍠嶆鍥储閸屾凹鍟€
      */
     private String manufacturer;
     /**
-     * 閸撳倸鐎?     */
+     * 闁告挸鍊搁悗?     */
     private String dosageForm;
     /**
-     * 閼筋垰鎼х猾璇插焼
+     * 闁肩瓔鍨伴幖褏鐚剧拠鎻掔劶
      */
     private String drugType;
     /**
-     * 閸楁洑缍?     */
+     * 闁告娲戠紞?     */
     private String unit;
     /**
-     * 閸楁洑鐜?     */
+     * 闁告娲戦悳?     */
     private BigDecimal unitPrice;
     /**
-     * 鎼存挸鐡ㄩ弫浼村櫤
+     * 閹煎瓨鎸搁悺銊╁极娴兼潙娅?
      */
     private Integer stock;
     /**
-     * 鎼存挸鐡ㄦ０鍕劅闂冨牆??     */
+     * 閹煎瓨鎸搁悺銊︼紣閸曨噮鍔呴梻鍐ㄧ墕??     */
     private Integer warningStock;
     /**
-     * 閺堝鏅ラ張?     */
+     * 闁哄牆顦伴弲銉╁嫉?     */
     private LocalDate expireDate;
     /**
-     * 鏉╁洦鏅遍幓鎰仛
+     * 閺夆晛娲﹂弲閬嶅箵閹邦喓浠?
      */
     private String allergyTips;
     /**
-     * 閻樿埖??0濮濓絽鐖?1娑撳鐏?2鏉╁洦婀?     */
+     * 闁绘鍩??0婵繐绲介悥?1濞戞挸顑嗛悘?2閺夆晛娲﹀﹢?     */
     private String status;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

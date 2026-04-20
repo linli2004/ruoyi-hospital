@@ -8,73 +8,74 @@ import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 濡?妤犲瞼鏁电拠?DO
+ * 婵?濡ょ姴鐬奸弫鐢垫嫚?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_inspection_apply")
-@KeySequence("biz_inspection_apply_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_inspection_apply_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class InspectionApplyDO extends TenantBaseDO {
+public class InspectionApplyDO extends HospitalTenantBaseDO {
 
     /**
-     * 閻㈠疇顕崡鏃綝
+     * 闁汇垹鐤囬顒勫础閺冪稘
      */
     @TableId
     private Long applyId;
     /**
-     * 閻㈠疇顕崡鏇炲娇
+     * 闁汇垹鐤囬顒勫础閺囩偛濞?
      */
     private String applyNo;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 閸忓疇浠圛D 闂傘劏鐦?娴ｅ繘娅孖D
+     * 闁稿繐鐤囨禒鍦汥 闂傚倶鍔忛惁?濞达絽绻樺▍瀛朌
      */
     private Long relatedId;
     /**
-     * 閻㈠疇顕猾璇茬€?0闂傘劏鐦?1娴ｅ繘娅?     */
+     * 闁汇垹鐤囬顒傜尵鐠囪尙鈧?0闂傚倶鍔忛惁?1濞达絽绻樺▍?     */
     private String applyType;
     /**
-     * 閻㈠疇顕粔鎴濐吇ID
+     * 闁汇垹鐤囬顒傜矓閹存繍鍚嘔D
      */
     private Long deptId;
     /**
-     * 閻㈠疇顕崠鑽ゆ晸ID
+     * 闁汇垹鐤囬顒勫礌閼姐倖鏅窱D
      */
     private Long doctorId;
     /**
-     * 閻㈠疇顕弮鍫曟？
+     * 闁汇垹鐤囬顒勫籍閸洘锛?
      */
     private LocalDateTime applyTime;
     /**
-     * 濡?妤犲矂銆嶉惄?     */
+     * 婵?濡ょ姴鐭傞妴宥夋儎?     */
     private String inspectionItems;
     /**
-     * 濡?妤犲本?鏄忓瀭閻?     */
+     * 婵?濡ょ姴鏈?閺勫繐鐎柣?     */
     private BigDecimal totalPrice;
     /**
-     * 閻樿埖??0瀵板懏顥呮?1濡?妤犲奔鑵?2瀹告彃鐣幋?3閸欐牗绉?     */
+     * 闁绘鍩??0鐎垫澘鎳忛ˉ鍛殽?1婵?濡ょ姴濂旈懙?2鐎瑰憡褰冮悾顒勫箣?3闁告瑦鐗楃粔?     */
     private String status;
     /**
-     * 濡?妤犲奔姹夐崨妤璂
+     * 婵?濡ょ姴濂斿Ч澶愬川濡ょ拏
      */
     private Long inspectionUserId;
     /**
-     * 濡?妤犲苯鐣幋鎰闂?     */
+     * 婵?濡ょ姴鑻悾顒勫箣閹邦厽顦ч梻?     */
     private LocalDateTime completeTime;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

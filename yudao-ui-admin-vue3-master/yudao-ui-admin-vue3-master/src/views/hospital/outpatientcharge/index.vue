@@ -78,7 +78,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="现金" :value="0" />
+          <el-option label="微信" :value="1" />
+          <el-option label="支付宝" :value="2" />
+          <el-option label="医保" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="支付状态 0未支付 1已支付 2已退款" prop="payStatus">
@@ -88,7 +91,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="未支付" :value="0" />
+          <el-option label="已支付" :value="1" />
+          <el-option label="已退款" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="支付时间" prop="payTime">

@@ -80,7 +80,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="门诊" :value="0" />
+          <el-option label="急诊" :value="1" />
+          <el-option label="转诊" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="住院押金" prop="deposit">
@@ -99,7 +101,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="住院中" :value="0" />
+          <el-option label="已出院" :value="1" />
+          <el-option label="转院" :value="2" />
+          <el-option label="待结算" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="出院时间" prop="dischargeTime">

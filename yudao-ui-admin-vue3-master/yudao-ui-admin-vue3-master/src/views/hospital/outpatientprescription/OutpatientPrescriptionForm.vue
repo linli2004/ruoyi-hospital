@@ -24,7 +24,8 @@
       </el-form-item>
       <el-form-item label="处方类型 0处方药 1非处方药" prop="prescriptionType">
         <el-select v-model="formData.prescriptionType" placeholder="请选择处方类型 0处方药 1非处方药">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="处方药" :value="0" />
+          <el-option label="非处方药" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="开方时间" prop="prescriptionTime">
@@ -40,7 +41,10 @@
       </el-form-item>
       <el-form-item label="状态 0待取药 1已调配 2已取药 3作废" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">待取药</el-radio>
+          <el-radio :value="1">已调配</el-radio>
+          <el-radio :value="2">已取药</el-radio>
+          <el-radio :value="3">作废</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="审核药师ID" prop="checkUserId">

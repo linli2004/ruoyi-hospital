@@ -35,7 +35,9 @@
       </el-form-item>
       <el-form-item label="入院类型 0门诊 1急诊 2转诊" prop="admissionType">
         <el-select v-model="formData.admissionType" placeholder="请选择入院类型 0门诊 1急诊 2转诊">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="门诊" :value="0" />
+          <el-option label="急诊" :value="1" />
+          <el-option label="转诊" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="住院押金" prop="deposit">
@@ -43,7 +45,10 @@
       </el-form-item>
       <el-form-item label="状态 0住院中 1已出院 2转院 3待结算" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">住院中</el-radio>
+          <el-radio :value="1">已出院</el-radio>
+          <el-radio :value="2">转院</el-radio>
+          <el-radio :value="3">待结算</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="出院时间" prop="dischargeTime">

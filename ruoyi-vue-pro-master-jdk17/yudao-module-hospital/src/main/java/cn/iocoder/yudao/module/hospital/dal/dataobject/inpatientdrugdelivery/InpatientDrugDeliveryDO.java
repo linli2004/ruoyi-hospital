@@ -7,81 +7,82 @@ import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 浣忛櫌鍙戣嵂 DO
+ * 娴ｅ繘娅岄崣鎴ｅ祩 DO
  *
- * @author 鏋楁紦
+ * @author 閺嬫绱?
  */
 @TableName("biz_inpatient_drug_delivery")
-@KeySequence("biz_inpatient_drug_delivery_seq") // 鐢ㄤ簬 Oracle銆丳ostgreSQL銆並ingbase銆丏B2銆丠2 鏁版嵁搴撶殑涓婚敭鑷銆傚鏋滄槸 MySQL 绛夋暟鎹簱锛屽彲涓嶅啓锟?@Data
+@KeySequence("biz_inpatient_drug_delivery_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閿?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class InpatientDrugDeliveryDO extends TenantBaseDO {
+public class InpatientDrugDeliveryDO extends HospitalTenantBaseDO {
 
     /**
-     * 鍙戣嵂ID
+     * 閸欐垼宓侷D
      */
     @TableId
     private Long deliveryId;
     /**
-     * 浣忛櫌ID
+     * 娴ｅ繘娅孖D
      */
     private Long inpatientId;
     /**
-     * 鍖诲槺ID
+     * 閸栬妲篒D
      */
     private Long adviceId;
     /**
-     * 鑽搧ID
+     * 閼筋垰鎼D
      */
     private Long drugId;
     /**
-     * 鑽搧鍚嶇О
+     * 閼筋垰鎼ч崥宥囆?
      */
     private String drugName;
     /**
-     * 鑽搧瑙勬牸
+     * 閼筋垰鎼х憴鍕壐
      */
     private String specification;
     /**
-     * 鍙戣嵂鏁伴噺
+     * 閸欐垼宓傞弫浼村櫤
      */
     private Integer quantity;
     /**
-     * 鍓傞噺
+     * 閸撳倿鍣?
      */
     private BigDecimal dosage;
     /**
-     * 鍓傞噺鍗曚綅
+     * 閸撳倿鍣洪崡鏇氱秴
      */
     private String dosageUnit;
     /**
-     * 鐢ㄦ硶
+     * 閻劍纭?
      */
     @TableField("`usage`")
     private String usage;
     /**
-     * 鍙戣嵂鏃堕棿
+     * 閸欐垼宓傞弮鍫曟？
      */
     private LocalDateTime deliveryTime;
     /**
-     * 鍙戣嵂鑽笀ID
+     * 閸欐垼宓傞懡顖氱瑎ID
      */
     private Long pharmacistId;
     /**
-     * 棰嗚嵂鎶ゅ＋ID
+     * 妫板棜宓傞幎銈咃紜ID
      */
     private Long nurseId;
     /**
-     * 澶囨敞
+     * 婢跺洦鏁?
      */
     private String remark;
 
 } 
+
 

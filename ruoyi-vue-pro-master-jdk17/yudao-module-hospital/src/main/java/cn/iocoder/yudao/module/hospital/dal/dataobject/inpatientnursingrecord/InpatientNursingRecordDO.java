@@ -7,62 +7,63 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 娴ｅ繘娅岄幎銈囨倞鐠佹澘缍?DO
+ * 濞达絽绻樺▍宀勫箮閵堝洦鍊為悹浣规緲缂?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_inpatient_nursing_record")
-@KeySequence("biz_inpatient_nursing_record_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_inpatient_nursing_record_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class InpatientNursingRecordDO extends TenantBaseDO {
+public class InpatientNursingRecordDO extends HospitalTenantBaseDO {
 
     /**
-     * 閹躲倗鎮奍D
+     * 闁硅翰鍊楅幃濂岲
      */
     @TableId
     private Long nursingId;
     /**
-     * 娴ｅ繘娅孖D
+     * 濞达絽绻樺▍瀛朌
      */
     private Long inpatientId;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 閹躲倗鎮婃禍鍝勬喅ID
+     * 闁硅翰鍊楅幃濠冪閸濆嫭鍠匢D
      */
     private Long nurseId;
     /**
-     * 鐠佹澘缍嶉弮鍫曟？
+     * 閻犱焦婢樼紞宥夊籍閸洘锛?
      */
     private LocalDateTime recordTime;
     /**
-     * 娴ｆ挻淇?閳?     */
+     * 濞达絾鎸绘穱?闁?     */
     private BigDecimal temperature;
     /**
-     * 鐞?閸?     */
+     * 閻?闁?     */
     private String bloodPressure;
     /**
-     * 韫囧啰宸?濞?閸?     */
+     * 闊洤鍟板?婵?闁?     */
     private Integer heartRate;
     /**
-     * 閸涚厧鎯涙０鎴犲芳 濞?閸?     */
+     * 闁告稓鍘ч幆娑欙紣閹寸姴鑺?婵?闁?     */
     private Integer respiratoryRate;
     /**
-     * 閹躲倗鎮婇崘鍛啇
+     * 闁硅翰鍊楅幃濠囧礃閸涱収鍟?
      */
     private String nursingContent;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

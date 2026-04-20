@@ -42,7 +42,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="普通" :value="0" />
+          <el-option label="专家" :value="1" />
+          <el-option label="急诊" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="挂号费" prop="registrationFee">
@@ -92,7 +94,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="待接诊" :value="0" />
+          <el-option label="接诊中" :value="1" />
+          <el-option label="已接诊" :value="2" />
+          <el-option label="取消" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="取消原因" prop="cancelReason">

@@ -15,7 +15,9 @@
       </el-form-item>
       <el-form-item label="病床类型 0普通 1重症 2VIP" prop="bedType">
         <el-select v-model="formData.bedType" placeholder="请选择病床类型 0普通 1重症 2VIP">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="普通" :value="0" />
+          <el-option label="重症" :value="1" />
+          <el-option label="VIP" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="病床单价 每日" prop="bedPrice">
@@ -23,7 +25,10 @@
       </el-form-item>
       <el-form-item label="状态 0空闲 1占用 2消毒 3维修" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">空闲</el-radio>
+          <el-radio :value="1">占用</el-radio>
+          <el-radio :value="2">消毒</el-radio>
+          <el-radio :value="3">维修</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="当前患者ID" prop="currentPatientId">

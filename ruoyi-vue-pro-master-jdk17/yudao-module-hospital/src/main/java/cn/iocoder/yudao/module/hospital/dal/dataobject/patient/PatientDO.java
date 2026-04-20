@@ -5,62 +5,63 @@ import java.util.*;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 閹綀?鍛繆閹?DO
+ * 闁诡噯缍€?閸涱兛绻嗛柟?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_patient")
-@KeySequence("biz_patient_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_patient_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class PatientDO extends TenantBaseDO {
+public class PatientDO extends HospitalTenantBaseDO {
 
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     @TableId
     private Long patientId;
     /**
-     * 閹綀?鍛潣閸?     */
+     * 闁诡噯缍€?閸涱収娼ｉ柛?     */
     private String patientName;
     /**
-     * 閹冨焼 0婵?1閻?2閺堫亞鐓?     */
+     * 闁诡儸鍐ㄧ劶 0濠?1闁?2闁哄牜浜為悡?     */
     private String gender;
     /**
-     * 楠炴挳绶?     */
+     * 妤犵偞鎸崇欢?     */
     private Integer age;
     /**
-     * 闊偂鍞ょ拠浣稿娇 閸旂姴鐦戠€涙ê鍋?     */
+     * 闂婎剦鍋傞崬銈囨嫚娴ｇ濞?闁告梻濮撮惁鎴犫偓娑櫭崑?     */
     private String idCard;
     /**
-     * 閹靛婧€閸?閸旂姴鐦戠€涙ê鍋?     */
+     * 闁归潧顑嗗┃鈧柛?闁告梻濮撮惁鎴犫偓娑櫭崑?     */
     private String phone;
     /**
-     * 鐎硅泛娑垫担蹇撴絻
+     * 閻庣娉涘☉鍨媴韫囨挻绲?
      */
     private String address;
     /**
-     * 鏉╁洦鏅遍崣?     */
+     * 閺夆晛娲﹂弲閬嶅矗?     */
     private String allergyHistory;
     /**
-     * 閺冦垹绶氶惀鍛蕉
+     * 闁哄啨鍨圭欢姘舵儉閸涱厼钑?
      */
     private String pastMedicalHistory;
     /**
-     * 閹綀?鍛閸?0閺咁噣??1閹便垻姊?2妤傛ê宓?     */
+     * 闁诡噯缍€?閸涱垵顫﹂柛?0闁哄拋鍣??1闁逛究鍨诲?2濡ゅ倹锚瀹?     */
     private String patientType;
     /**
-     * 閻樿埖??0濮濓絽鐖?1濞夈劑鏀?     */
+     * 闁绘鍩??0婵繐绲介悥?1婵炲鍔戦弨?     */
     private String status;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

@@ -60,7 +60,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="西药" value="西药" />
+          <el-option label="中成药" value="中成药" />
+          <el-option label="中药材" value="中药材" />
+          <el-option label="医用耗材" value="医用耗材" />
         </el-select>
       </el-form-item>
       <el-form-item label="单位" prop="unit">
@@ -126,7 +129,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="正常" :value="0" />
+          <el-option label="下架" :value="1" />
+          <el-option label="过期" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">

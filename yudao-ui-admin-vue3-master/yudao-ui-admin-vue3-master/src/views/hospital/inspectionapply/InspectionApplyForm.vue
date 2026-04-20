@@ -18,7 +18,8 @@
       </el-form-item>
       <el-form-item label="申请类型 0门诊 1住院" prop="applyType">
         <el-select v-model="formData.applyType" placeholder="请选择申请类型 0门诊 1住院">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="门诊" :value="0" />
+          <el-option label="住院" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="申请科室ID" prop="deptId">
@@ -43,7 +44,10 @@
       </el-form-item>
       <el-form-item label="状态 0待检验 1检验中 2已完成 3取消" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">待检验</el-radio>
+          <el-radio :value="1">检验中</el-radio>
+          <el-radio :value="2">已完成</el-radio>
+          <el-radio :value="3">取消</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="检验人员ID" prop="inspectionUserId">

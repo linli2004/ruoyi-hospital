@@ -78,7 +78,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="正常" :value="0" />
+          <el-option label="暂停" :value="1" />
+          <el-option label="终止" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">

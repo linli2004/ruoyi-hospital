@@ -37,12 +37,15 @@
       </el-form-item>
       <el-form-item label="患者类型 0普通 1慢病 2高危" prop="patientType">
         <el-select v-model="formData.patientType" placeholder="请选择患者类型 0普通 1慢病 2高危">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="普通" :value="0" />
+          <el-option label="慢病" :value="1" />
+          <el-option label="高危" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="状态 0正常 1注销" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">正常</el-radio>
+          <el-radio :value="1">注销</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">

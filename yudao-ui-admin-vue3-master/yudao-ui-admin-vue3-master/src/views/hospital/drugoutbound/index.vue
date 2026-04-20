@@ -33,7 +33,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="门诊" :value="0" />
+          <el-option label="住院" :value="1" />
+          <el-option label="报废" :value="2" />
+          <el-option label="调拨" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="关联ID" prop="relatedId">

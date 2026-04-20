@@ -60,7 +60,8 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="处方药" :value="0" />
+          <el-option label="非处方药" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="开方时间" prop="prescriptionTime">
@@ -90,7 +91,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="待取药" :value="0" />
+          <el-option label="已调配" :value="1" />
+          <el-option label="已取药" :value="2" />
+          <el-option label="作废" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="审核药师ID" prop="checkUserId">

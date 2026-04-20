@@ -18,7 +18,9 @@
       </el-form-item>
       <el-form-item label="挂号类型 0普通 1专家 2急诊" prop="registrationType">
         <el-select v-model="formData.registrationType" placeholder="请选择挂号类型 0普通 1专家 2急诊">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="普通" :value="0" />
+          <el-option label="专家" :value="1" />
+          <el-option label="急诊" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="挂号费" prop="registrationFee">
@@ -45,7 +47,10 @@
       </el-form-item>
       <el-form-item label="状态 0待接诊 1接诊中 2已接诊 3取消" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">待接诊</el-radio>
+          <el-radio :value="1">接诊中</el-radio>
+          <el-radio :value="2">已接诊</el-radio>
+          <el-radio :value="3">取消</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="取消原因" prop="cancelReason">

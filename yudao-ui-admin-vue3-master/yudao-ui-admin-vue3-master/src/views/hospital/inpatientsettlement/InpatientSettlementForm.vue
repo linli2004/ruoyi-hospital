@@ -51,7 +51,10 @@
       </el-form-item>
       <el-form-item label="支付方式 0现金 1微信 2支付宝 3医保" prop="payType">
         <el-select v-model="formData.payType" placeholder="请选择支付方式 0现金 1微信 2支付宝 3医保">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="现金" :value="0" />
+          <el-option label="微信" :value="1" />
+          <el-option label="支付宝" :value="2" />
+          <el-option label="医保" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="结算时间" prop="settlementTime">

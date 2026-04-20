@@ -8,71 +8,72 @@ import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 娴ｅ繘娅岄崠璇叉Ш DO
+ * 濞达絽绻樺▍宀勫礌鐠囧弶楔 DO
  *
- * @author 閼哄浜惧┃鎰垳
+ * @author 闁煎搫顑夋禍鎯р攦閹邦喚鍨?
  */
 @TableName("biz_inpatient_advice")
-@KeySequence("biz_inpatient_advice_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_inpatient_advice_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class InpatientAdviceDO extends TenantBaseDO {
+public class InpatientAdviceDO extends HospitalTenantBaseDO {
 
     /**
-     * 閸栬妲篒D
+     * 闁告牞顕уΣ绡扗
      */
     @TableId
     private Long adviceId;
     /**
-     * 娴ｅ繘娅孖D
+     * 濞达絽绻樺▍瀛朌
      */
     private Long inpatientId;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 瀵?閸㈠崬灏伴悽鐑瓺
+     * 鐎?闁搞垹宕亸浼存偨閻戠摵
      */
     private Long doctorId;
     /**
-     * 閸栬妲虹紓鏍у娇
+     * 闁告牞顕уΣ铏圭磽閺嵮冨▏
      */
     private String adviceNo;
     /**
-     * 閸栬妲虹猾璇茬€?0闂€鎸庢埂 1娑撳瓨妞?     */
+     * 闁告牞顕уΣ铏圭尵鐠囪尙鈧?0闂傗偓閹稿孩鍩?1濞戞挸鐡ㄥ?     */
     private String adviceType;
     /**
-     * 閸栬妲洪崘鍛啇
+     * 闁告牞顕уΣ娲礃閸涱収鍟?
      */
     private String adviceContent;
     /**
-     * 瀵?婵妞傞梻?     */
+     * 鐎?濠殿喖顑嗗鍌炴⒒?     */
     private LocalDateTime startTime;
     /**
-     * 缂佹挻娼弮鍫曟？
+     * 缂備焦鎸诲顐﹀籍閸洘锛?
      */
     private LocalDateTime endTime;
     /**
-     * 閻樿埖??0瀵板懏澧界悰?1閹笛嗩攽娑?2缂佸牊顒?3娴ｆ粌绨?     */
+     * 闁绘鍩??0鐎垫澘鎳忔晶鐣屾偘?1闁圭瑳鍡╂斀濞?2缂備礁鐗婇?3濞达絾绮岀花?     */
     private String status;
     /**
-     * 閹笛嗩攽閹躲倕锛婭D
+     * 闁圭瑳鍡╂斀闁硅翰鍊曢敍濠璂
      */
     private Long executeUserId;
     /**
-     * 閹笛嗩攽閺冨爼妫?     */
+     * 闁圭瑳鍡╂斀闁哄啫鐖煎Λ?     */
     private LocalDateTime executeTime;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

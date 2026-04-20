@@ -17,94 +17,95 @@ import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 娴ｅ繘娅岀紒鎾剁暬 DO
+ * 濞达絽绻樺▍宀€绱掗幘鍓佹毈 DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_inpatient_settlement")
-@KeySequence("biz_inpatient_settlement_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_inpatient_settlement_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class InpatientSettlementDO extends TenantBaseDO {
+public class InpatientSettlementDO extends HospitalTenantBaseDO {
 
     /**
-     * 缂佹挾鐣籌D
+     * 缂備焦鎸鹃悾绫孌
      */
     @TableId
     private Long settlementId;
     /**
-     * 娴ｅ繘娅孖D
+     * 濞达絽绻樺▍瀛朌
      */
     private Long inpatientId;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 缂佹挾鐣婚崡鏇炲娇
+     * 缂備焦鎸鹃悾濠氬础閺囩偛濞?
      */
     private String settlementNo;
     /**
-     * 鎼村﹣缍呯拹?     */
+     * 閹兼潙锕ｇ紞鍛嫻?     */
     private BigDecimal bedFee;
     /**
-     * 閼筋垰鎼х拹?     */
+     * 闁肩瓔鍨伴幖褏鎷?     */
     private BigDecimal drugFee;
     /**
-     * 濡?閺屻儴鍨?     */
+     * 婵?闁哄被鍎撮崹?     */
     private BigDecimal checkFee;
     /**
-     * 鐠囧﹦鏋熺拹?     */
+     * 閻犲洤锕﹂弸鐔烘嫻?     */
     private BigDecimal treatmentFee;
     /**
-     * 閹躲倗鎮婄拹?     */
+     * 闁硅翰鍊楅幃濠勬嫻?     */
     private BigDecimal nursingFee;
     /**
-     * 閸忔湹绮拹鍦暏
+     * 闁稿繑婀圭划顒傛嫻閸︻厽鏆?
      */
     private BigDecimal otherFee;
     /**
-     * 閹槒鍨傞悽?     */
+     * 闁诡剚妲掗崹鍌炴偨?     */
     private BigDecimal totalFee;
     /**
-     * 瀹歌弓姘﹂幎濂稿櫨
+     * 鐎规瓕寮撳锕傚箮婵傜娅?
      */
     private BigDecimal deposit;
     /**
-     * 鎼存柧绮拹鍦暏
+     * 閹煎瓨鏌х划顖滄嫻閸︻厽鏆?
      */
     private BigDecimal payableFee;
     /**
-     * 鐎圭偘绮拹鍦暏
+     * 閻庡湱鍋樼划顖滄嫻閸︻厽鏆?
      */
     private BigDecimal paidFee;
     /**
-     * 闁?濞嗛箖鍣炬０?     */
+     * 闂?婵炲棝绠栭崳鐐紣?     */
     private BigDecimal refundFee;
     /**
-     * 閺€顖欑帛閺傜懓绱?0閻滀即鍣?1瀵邦喕淇?2閺€顖欑帛鐎?3閸栬绻?     */
+     * 闁衡偓椤栨瑧甯涢柡鍌滄嚀缁?0闁绘粈鍗抽崳?1鐎甸偊鍠曟穱?2闁衡偓椤栨瑧甯涢悗?3闁告牞顔婄换?     */
     private String payType;
     /**
-     * 缂佹挾鐣婚弮鍫曟？
+     * 缂備焦鎸鹃悾濠氬籍閸洘锛?
      */
     private LocalDateTime settlementTime;
     /**
-     * 缂佹挾鐣绘禍鍝勬喅ID
+     * 缂備焦鎸鹃悾缁樼閸濆嫭鍠匢D
      */
     private Long settlementUserId;
     /**
-     * 閸欐垹銈ㄧ紓鏍у娇
+     * 闁告瑦鍨归妶銊х磽閺嵮冨▏
      */
     private String invoiceNo;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

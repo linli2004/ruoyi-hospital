@@ -7,56 +7,57 @@ import java.util.*;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 娓氭稑绨查崯?DO
+ * 濞撴碍绋戠花鏌ュ疮?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_supplier")
-@KeySequence("biz_supplier_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_supplier_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class SupplierDO extends TenantBaseDO {
+public class SupplierDO extends HospitalTenantBaseDO {
 
     /**
-     * 娓氭稑绨查崯鍜篋
+     * 濞撴碍绋戠花鏌ュ疮閸滅瘚
      */
     @TableId
     private Long supplierId;
     /**
-     * 娓氭稑绨查崯鍡楁倳缁?     */
+     * 濞撴碍绋戠花鏌ュ疮閸℃鍊崇紒?     */
     private String supplierName;
     /**
-     * 閼辨梻閮存禍?     */
+     * 闁艰鲸姊婚柈瀛樼?     */
     private String contactPerson;
     /**
-     * 閼辨梻閮撮悽浣冪樈
+     * 闁艰鲸姊婚柈鎾偨娴ｅ啰妯?
      */
     private String phone;
     /**
-     * 娓氭稑绨查崯鍡楁勾閸?
+     * 濞撴碍绋戠花鏌ュ疮閸℃鍕鹃柛?
      */
     private String address;
     /**
-     * 鐠у嫯宸濈拠浣峰姛鐠侯垰绶?     */
+     * 閻犙冨瀹告繄鎷犳担宄板閻犱警鍨扮欢?     */
     private String qualification;
     /**
-     * 鐠у嫯宸濋張澶嬫櫏閺?     */
+     * 閻犙冨瀹告繈寮垫径瀣珡闁?     */
     private LocalDate qualificationExpire;
     /**
-     * 娣囷紕鏁ょ粵澶岄獓 0娑?閼?1閼诡垰銈?2娴兼顫?     */
+     * 濞ｅ浄绱曢弫銈囩驳婢跺矂鐛?0濞?闁?1闁艰鍨伴妶?2濞村吋顭囬～?     */
     private String creditRating;
     /**
-     * 閻樿埖??0濮濓絽鐖?1閺嗗倸浠?2缂佸牊顒?     */
+     * 闁绘鍩??0婵繐绲介悥?1闁哄棗鍊告禒?2缂備礁鐗婇?     */
     private String status;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

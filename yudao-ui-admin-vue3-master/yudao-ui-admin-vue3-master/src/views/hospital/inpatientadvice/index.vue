@@ -51,7 +51,8 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="长期" :value="0" />
+          <el-option label="临时" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="开始时间" prop="startTime">
@@ -83,7 +84,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="待执行" :value="0" />
+          <el-option label="执行中" :value="1" />
+          <el-option label="终止" :value="2" />
+          <el-option label="作废" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="执行护士ID" prop="executeUserId">

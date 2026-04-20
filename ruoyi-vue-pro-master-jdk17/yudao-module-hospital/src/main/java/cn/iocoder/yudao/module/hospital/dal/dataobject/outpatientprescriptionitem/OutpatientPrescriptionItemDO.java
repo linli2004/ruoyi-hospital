@@ -8,79 +8,80 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 澶勬柟鏄庣粏 DO
+ * 婢跺嫭鏌熼弰搴ｇ矎 DO
  *
- * @author 鏋楁紦
+ * @author 閺嬫绱?
  */
 @TableName("biz_outpatient_prescription_item")
-@KeySequence("biz_outpatient_prescription_item_seq") // 鐢ㄤ簬 Oracle銆丳ostgreSQL銆並ingbase銆丏B2銆丠2 鏁版嵁搴撶殑涓婚敭鑷銆傚鏋滄槸 MySQL 绛夋暟鎹簱锛屽彲涓嶅啓锟?@Data
+@KeySequence("biz_outpatient_prescription_item_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閿?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OutpatientPrescriptionItemDO extends TenantBaseDO {
+public class OutpatientPrescriptionItemDO extends HospitalTenantBaseDO {
 
     /**
-     * 澶勬柟鏄庣粏ID
+     * 婢跺嫭鏌熼弰搴ｇ矎ID
      */
     @TableId
     private Long itemId;
     /**
-     * 澶勬柟ID
+     * 婢跺嫭鏌烮D
      */
     private Long prescriptionId;
     /**
-     * 鑽搧ID
+     * 閼筋垰鎼D
      */
     private Long drugId;
     /**
-     * 鑽搧鍚嶇О
+     * 閼筋垰鎼ч崥宥囆?
      */
     private String drugName;
     /**
-     * 鑽搧瑙勬牸
+     * 閼筋垰鎼х憴鍕壐
      */
     private String specification;
     /**
-     * 鍓傞噺
+     * 閸撳倿鍣?
      */
     private BigDecimal dosage;
     /**
-     * 鍓傞噺鍗曚綅
+     * 閸撳倿鍣洪崡鏇氱秴
      */
     private String dosageUnit;
     /**
-     * 鐢ㄦ硶
+     * 閻劍纭?
      */
     @TableField("`usage`")
     private String usage;
     /**
-     * 鐢ㄨ嵂棰戠巼
+     * 閻劏宓傛０鎴犲芳
      */
     private String usageFrequency;
     /**
-     * 鐤楃▼ 锟?     */
+     * 閻ゆ鈻?閿?     */
     private Integer course;
     /**
-     * 鑽搧鏁伴噺
+     * 閼筋垰鎼ч弫浼村櫤
      */
     private Integer quantity;
     /**
-     * 鑽搧鍗曚环
+     * 閼筋垰鎼ч崡鏇氱幆
      */
     private BigDecimal unitPrice;
     /**
-     * 鏄庣粏鎬婚噾锟?     */
+     * 閺勫海绮忛幀濠氬櫨閿?     */
     private BigDecimal totalPrice;
     /**
-     * 澶囨敞
+     * 婢跺洦鏁?
      */
     private String remark;
 
 } 
+
 

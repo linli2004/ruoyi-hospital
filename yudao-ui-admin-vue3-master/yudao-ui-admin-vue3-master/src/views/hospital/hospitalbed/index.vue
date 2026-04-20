@@ -33,7 +33,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="普通" :value="0" />
+          <el-option label="重症" :value="1" />
+          <el-option label="VIP" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="病床单价 每日" prop="bedPrice">
@@ -52,7 +54,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="空闲" :value="0" />
+          <el-option label="占用" :value="1" />
+          <el-option label="消毒" :value="2" />
+          <el-option label="维修" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="当前患者ID" prop="currentPatientId">

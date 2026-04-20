@@ -90,7 +90,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="普通" :value="0" />
+          <el-option label="慢病" :value="1" />
+          <el-option label="高危" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="状态 0正常 1注销" prop="status">
@@ -100,7 +102,8 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="正常" :value="0" />
+          <el-option label="注销" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">

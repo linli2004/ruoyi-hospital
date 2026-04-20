@@ -35,7 +35,9 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="电话" :value="0" />
+          <el-option label="上门" :value="1" />
+          <el-option label="线上" :value="2" />
         </el-select>
       </el-form-item>
       <el-form-item label="下次随访时间" prop="nextFollowTime">

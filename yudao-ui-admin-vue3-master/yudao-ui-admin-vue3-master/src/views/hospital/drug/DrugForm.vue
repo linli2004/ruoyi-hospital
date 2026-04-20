@@ -24,7 +24,10 @@
       </el-form-item>
       <el-form-item label="药品类别" prop="drugType">
         <el-select v-model="formData.drugType" placeholder="请选择药品类别">
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="西药" value="西药" />
+          <el-option label="中成药" value="中成药" />
+          <el-option label="中药材" value="中药材" />
+          <el-option label="医用耗材" value="医用耗材" />
         </el-select>
       </el-form-item>
       <el-form-item label="单位" prop="unit">
@@ -52,7 +55,9 @@
       </el-form-item>
       <el-form-item label="状态 0正常 1下架 2过期" prop="status">
         <el-radio-group v-model="formData.status">
-          <el-radio value="1">请选择字典生成</el-radio>
+          <el-radio :value="0">正常</el-radio>
+          <el-radio :value="1">下架</el-radio>
+          <el-radio :value="2">过期</el-radio>
         </el-radio-group>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">

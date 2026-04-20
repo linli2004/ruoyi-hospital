@@ -9,79 +9,80 @@ import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 闂傘劏鐦栨径鍕煙 DO
+ * 闂傚倶鍔忛惁鏍ㄥ緞閸曨剚鐓?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_outpatient_prescription")
-@KeySequence("biz_outpatient_prescription_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_outpatient_prescription_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OutpatientPrescriptionDO extends TenantBaseDO {
+public class OutpatientPrescriptionDO extends HospitalTenantBaseDO {
 
     /**
-     * 婢跺嫭鏌烮D
+     * 濠㈣泛瀚弻鐑瓺
      */
     @TableId
     private Long prescriptionId;
     /**
-     * 閻ュ懎宸籌D
+     * 闁汇儱鎳庡绫孌
      */
     private Long medicalRecordId;
     /**
-     * 閹稿倸褰縄D
+     * 闁圭鍊歌ぐ绺凞
      */
     private Long registrationId;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 瀵?閺傜懓灏伴悽鐑瓺
+     * 鐎?闁哄倻鎳撶亸浼存偨閻戠摵
      */
     private Long doctorId;
     /**
-     * 婢跺嫭鏌熺紓鏍у娇
+     * 濠㈣泛瀚弻鐔虹磽閺嵮冨▏
      */
     private String prescriptionNo;
     /**
-     * 婢跺嫭鏌熺猾璇茬€?0婢跺嫭鏌熼懡?1闂堢偛顦╅弬纭呭祩
+     * 濠㈣泛瀚弻鐔虹尵鐠囪尙鈧?0濠㈣泛瀚弻鐔兼嚒?1闂傚牏鍋涢ˇ鈺呭棘绾懎绁?
      */
     private String prescriptionType;
     /**
-     * 瀵?閺傝妞傞梻?     */
+     * 鐎?闁哄倽顫夊鍌炴⒒?     */
     private LocalDateTime prescriptionTime;
     /**
-     * 婢跺嫭鏌熼幀濠氬櫨妫?     */
+     * 濠㈣泛瀚弻鐔煎箑婵犳艾娅ㄥΛ?     */
     private BigDecimal totalAmount;
     /**
-     * 閻樿埖??0瀵板懎褰囬懡?1瀹歌尪鐨熼柊?2瀹告彃褰囬懡?3娴ｆ粌绨?     */
+     * 闁绘鍩??0鐎垫澘鎳庤ぐ鍥嚒?1鐎规瓕灏惃鐔兼煀?2鐎瑰憡褰冭ぐ鍥嚒?3濞达絾绮岀花?     */
     private String status;
     /**
-     * 鐎光剝鐗抽懡顖氱瑎ID
+     * 閻庡厜鍓濋悧鎶芥嚒椤栨氨鐟嶪D
      */
     private Long checkUserId;
     /**
-     * 鐎光剝鐗抽弮鍫曟？
+     * 閻庡厜鍓濋悧鎶藉籍閸洘锛?
      */
     private LocalDateTime checkTime;
     /**
-     * 閸欐牞宓傞弮鍫曟？
+     * 闁告瑦鐗炲畵鍌炲籍閸洘锛?
      */
     private LocalDateTime takeMedicineTime;
     /**
-     * 閸欐垼宓傞懡顖氱瑎ID
+     * 闁告瑦鍨煎畵鍌炴嚒椤栨氨鐟嶪D
      */
     private Long takeMedicineUserId;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

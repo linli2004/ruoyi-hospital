@@ -8,71 +8,72 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 闂傘劏鐦栭幐鍌氬娇 DO
+ * 闂傚倶鍔忛惁鏍箰閸屾艾濞?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_outpatient_registration")
-@KeySequence("biz_outpatient_registration_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_outpatient_registration_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OutpatientRegistrationDO extends TenantBaseDO {
+public class OutpatientRegistrationDO extends HospitalTenantBaseDO {
 
     /**
-     * 閹稿倸褰縄D
+     * 闁圭鍊歌ぐ绺凞
      */
     @TableId
     private Long registrationId;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 缁夋垵顓籌D
+     * 缂佸鍨甸绫孌
      */
     private Long deptId;
     /**
-     * 閸栬崵鏁揑D
+     * 闁告牞宕甸弫鎻慏
      */
     private Long doctorId;
     /**
-     * 閹稿倸褰跨猾璇茬€?0閺咁噣??1娑撴挸顔?2閹儴鐦?     */
+     * 闁圭鍊歌ぐ璺ㄧ尵鐠囪尙鈧?0闁哄拋鍣??1濞戞挻鎸搁?2闁诡兙鍎撮惁?     */
     private String registrationType;
     /**
-     * 閹稿倸褰跨拹?     */
+     * 闁圭鍊歌ぐ璺ㄦ嫻?     */
     private BigDecimal registrationFee;
     /**
-     * 閹稿倸褰块弮銉︽埂
+     * 闁圭鍊歌ぐ鍧楀籍閵夛附鍩?
      */
     private LocalDate registrationDate;
     /**
-     * 閹稿倸褰块弮鑸殿唽
+     * 闁圭鍊歌ぐ鍧楀籍閼告鍞?
      */
     private String registrationTime;
     /**
-     * 鐏忚精鐦栨惔蹇撳娇
+     * 閻忓繗绮鹃惁鏍ㄦ償韫囨挸濞?
      */
     private Integer serialNumber;
     /**
-     * 閻樿埖??0瀵板懏甯寸拠?1閹恒儴鐦栨稉?2瀹稿弶甯寸拠?3閸欐牗绉?     */
+     * 闁绘鍩??0鐎垫澘鎳忕敮瀵告嫚?1闁规亽鍎撮惁鏍ㄧ▔?2鐎圭寮剁敮瀵告嫚?3闁告瑦鐗楃粔?     */
     private String status;
     /**
-     * 閸欐牗绉烽崢鐔锋礈
+     * 闁告瑦鐗楃粔鐑藉储閻旈攱绀?
      */
     private String cancelReason;
     /**
-     * 閹稿倸褰挎禍鍝勬喅ID
+     * 闁圭鍊歌ぐ鎸庣閸濆嫭鍠匢D
      */
     private Long registrationUserId;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

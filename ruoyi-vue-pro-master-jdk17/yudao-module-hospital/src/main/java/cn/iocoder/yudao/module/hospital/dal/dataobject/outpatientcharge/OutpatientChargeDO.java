@@ -11,76 +11,77 @@ import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import java.time.LocalDateTime;
 import com.baomidou.mybatisplus.annotation.*;
-import cn.iocoder.yudao.framework.tenant.core.db.TenantBaseDO;
+import cn.iocoder.yudao.module.hospital.dal.dataobject.base.HospitalTenantBaseDO;
 
 /**
- * 闂傘劏鐦栭弨鎯板瀭 DO
+ * 闂傚倶鍔忛惁鏍绩閹澘鐎?DO
  *
- * @author 閺嬫绱? */
+ * @author 闁哄顨嗙槐? */
 @TableName("biz_outpatient_charge")
-@KeySequence("biz_outpatient_charge_seq") // 閻劋绨?Oracle閵嗕赋ostgreSQL閵嗕甫ingbase閵嗕笍B2閵嗕笭2 閺佺増宓佹惔鎾舵畱娑撳鏁懛顏勵杻閵嗗倸顩ч弸婊勬Ц MySQL 缁涘鏆熼幑顔肩氨閿涘苯褰叉稉宥呭晸閵?@Data
+@KeySequence("biz_outpatient_charge_seq") // 闁活潿鍔嬬花?Oracle闁靛棔璧媜stgreSQL闁靛棔鐢玦ngbase闁靛棔绗岯2闁靛棔绗? 闁轰胶澧楀畵浣规償閹捐埖鐣卞☉鎾愁煼閺侇參鎳涢鍕垫澔闁靛棗鍊搁々褔寮稿鍕?MySQL 缂佹稑顦伴弳鐔煎箲椤旇偐姘ㄩ柨娑樿嫰瑜板弶绋夊鍛櫢闁?@Data
 @Data
 @EqualsAndHashCode(callSuper = true)
 @ToString(callSuper = true)
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class OutpatientChargeDO extends TenantBaseDO {
+public class OutpatientChargeDO extends HospitalTenantBaseDO {
 
     /**
-     * 閺€鎯板瀭ID
+     * 闁衡偓閹澘鐎璉D
      */
     @TableId
     private Long chargeId;
     /**
-     * 閹稿倸褰縄D
+     * 闁圭鍊歌ぐ绺凞
      */
     private Long registrationId;
     /**
-     * 閹綀?鍖
+     * 闁诡噯缍€?閸栴敧
      */
     private Long patientId;
     /**
-     * 閺€鎯板瀭閸楁洖褰?     */
+     * 闁衡偓閹澘鐎柛妤佹礀瑜?     */
     private String chargeNo;
     /**
-     * 閹稿倸褰跨拹?     */
+     * 闁圭鍊歌ぐ璺ㄦ嫻?     */
     private BigDecimal registrationFee;
     /**
-     * 閼筋垰鎼х拹?     */
+     * 闁肩瓔鍨伴幖褏鎷?     */
     private BigDecimal drugFee;
     /**
-     * 濡?閺屻儴鍨?     */
+     * 婵?闁哄被鍎撮崹?     */
     private BigDecimal checkFee;
     /**
-     * 閹槒鍨傞悽?     */
+     * 闁诡剚妲掗崹鍌炴偨?     */
     private BigDecimal totalFee;
     /**
-     * 閺€顖欑帛閺傜懓绱?0閻滀即鍣?1瀵邦喕淇?2閺€顖欑帛鐎?3閸栬绻?     */
+     * 闁衡偓椤栨瑧甯涢柡鍌滄嚀缁?0闁绘粈鍗抽崳?1鐎甸偊鍠曟穱?2闁衡偓椤栨瑧甯涢悗?3闁告牞顔婄换?     */
     private String payType;
     /**
-     * 閺€顖欑帛閻樿埖??0閺堫亝鏁禒?1瀹稿弶鏁禒?2瀹告煡??濞?     */
+     * 闁衡偓椤栨瑧甯涢柣妯垮煐??0闁哄牜浜濋弫顔界?1鐎圭寮堕弫顔界?2鐎瑰憡鐓??婵?     */
     private String payStatus;
     /**
-     * 閺€顖欑帛閺冨爼妫?     */
+     * 闁衡偓椤栨瑧甯涢柡鍐ㄧ埣濡?     */
     private LocalDateTime payTime;
     /**
-     * 闁?濞嗙偓妞傞梻?     */
+     * 闂?婵炲棛鍋撳鍌炴⒒?     */
     private LocalDateTime refundTime;
     /**
-     * 闁?濞嗘儳甯崶?     */
+     * 闂?婵炲棙鍎崇敮顐﹀炊?     */
     private String refundReason;
     /**
-     * 閺€鎯板瀭娴滃搫鎲矷D
+     * 闁衡偓閹澘鐎ù婊冩惈閹茬煼D
      */
     private Long chargeUserId;
     /**
-     * 閸欐垹銈ㄧ紓鏍у娇
+     * 闁告瑦鍨归妶銊х磽閺嵮冨▏
      */
     private String invoiceNo;
     /**
-     * 婢跺洦鏁?     */
+     * 濠㈣泛娲﹂弫?     */
     private String remark;
 
 } 
+
 

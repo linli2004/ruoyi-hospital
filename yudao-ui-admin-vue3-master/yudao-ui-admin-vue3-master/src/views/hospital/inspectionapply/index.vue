@@ -42,7 +42,8 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="门诊" :value="0" />
+          <el-option label="住院" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="申请科室ID" prop="deptId">
@@ -99,7 +100,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="待检验" :value="0" />
+          <el-option label="检验中" :value="1" />
+          <el-option label="已完成" :value="2" />
+          <el-option label="取消" :value="3" />
         </el-select>
       </el-form-item>
       <el-form-item label="检验人员ID" prop="inspectionUserId">

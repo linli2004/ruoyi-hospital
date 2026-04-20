@@ -33,7 +33,10 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="常规检验" value="常规检验" />
+          <el-option label="生化检验" value="生化检验" />
+          <el-option label="免疫检验" value="免疫检验" />
+          <el-option label="病理检验" value="病理检验" />
         </el-select>
       </el-form-item>
       <el-form-item label="检验费用" prop="itemPrice">
@@ -61,7 +64,8 @@
           clearable
           class="!w-240px"
         >
-          <el-option label="请选择字典生成" value="" />
+          <el-option label="启用" :value="0" />
+          <el-option label="禁用" :value="1" />
         </el-select>
       </el-form-item>
       <el-form-item label="创建者" prop="createBy">
