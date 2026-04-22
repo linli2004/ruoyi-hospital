@@ -1,0 +1,2 @@
+cn.iocoder.hospital.framework.redis.config.hospitalRedisAutoConfiguration
+cn.iocoder.hospital.framework.redis.config.hospitalCacheAutoConfiguration
