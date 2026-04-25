@@ -269,7 +269,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { DrugInboundApi, DrugInbound } from '@/api/hospital/druginbound'
 import DrugInboundForm from './DrugInboundForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 药品入库 列表 */
 defineOptions({ name: 'DrugInbound' })
@@ -307,7 +307,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await DrugInboundApi.getDrugInboundPage(queryParams)
+    const data = await DrugInboundApi.getDrugInboundPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -370,7 +370,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await DrugInboundApi.exportDrugInbound(queryParams)
+    const data = await DrugInboundApi.exportDrugInbound(cleanHospitalQueryParams(queryParams))
     download.excel(data, '药品入库.xls')
   } catch {
   } finally {

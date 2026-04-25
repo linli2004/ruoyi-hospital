@@ -211,7 +211,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { PatientFollowApi, PatientFollow } from '@/api/hospital/patientfollow'
 import PatientFollowForm from './PatientFollowForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 患者随访 列表 */
 defineOptions({ name: 'PatientFollow' })
@@ -244,7 +244,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await PatientFollowApi.getPatientFollowPage(queryParams)
+    const data = await PatientFollowApi.getPatientFollowPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -307,7 +307,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await PatientFollowApi.exportPatientFollow(queryParams)
+    const data = await PatientFollowApi.exportPatientFollow(cleanHospitalQueryParams(queryParams))
     download.excel(data, '患者随访.xls')
   } catch {
   } finally {

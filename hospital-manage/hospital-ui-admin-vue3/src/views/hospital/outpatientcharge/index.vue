@@ -304,7 +304,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { OutpatientChargeApi, OutpatientCharge } from '@/api/hospital/outpatientcharge'
 import OutpatientChargeForm from './OutpatientChargeForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 门诊收费 列表 */
 defineOptions({ name: 'OutpatientCharge' })
@@ -345,7 +345,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await OutpatientChargeApi.getOutpatientChargePage(queryParams)
+    const data = await OutpatientChargeApi.getOutpatientChargePage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -408,7 +408,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await OutpatientChargeApi.exportOutpatientCharge(queryParams)
+    const data = await OutpatientChargeApi.exportOutpatientCharge(cleanHospitalQueryParams(queryParams))
     download.excel(data, '门诊收费.xls')
   } catch {
   } finally {

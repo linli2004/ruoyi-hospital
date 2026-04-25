@@ -208,7 +208,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { BedApi, Bed } from '@/api/hospital/hospitalbed'
 import BedForm from './BedForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 病床 列表 */
 defineOptions({ name: 'HospitalBed' })
@@ -241,7 +241,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await BedApi.getBedPage(queryParams)
+    const data = await BedApi.getBedPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -304,7 +304,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await BedApi.exportBed(queryParams)
+    const data = await BedApi.exportBed(cleanHospitalQueryParams(queryParams))
     download.excel(data, '病床.xls')
   } catch {
   } finally {

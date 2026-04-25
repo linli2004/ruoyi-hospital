@@ -253,7 +253,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { DrugOutboundApi, DrugOutbound } from '@/api/hospital/drugoutbound'
 import DrugOutboundForm from './DrugOutboundForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 药品出库 列表 */
 defineOptions({ name: 'DrugOutbound' })
@@ -290,7 +290,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await DrugOutboundApi.getDrugOutboundPage(queryParams)
+    const data = await DrugOutboundApi.getDrugOutboundPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -353,7 +353,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await DrugOutboundApi.exportDrugOutbound(queryParams)
+    const data = await DrugOutboundApi.exportDrugOutbound(cleanHospitalQueryParams(queryParams))
     download.excel(data, '药品出库.xls')
   } catch {
   } finally {

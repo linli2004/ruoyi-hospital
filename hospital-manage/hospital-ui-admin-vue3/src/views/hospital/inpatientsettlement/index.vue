@@ -333,7 +333,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InpatientSettlementApi, InpatientSettlement } from '@/api/hospital/inpatientsettlement'
 import InpatientSettlementForm from './InpatientSettlementForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 住院结算 列表 */
 defineOptions({ name: 'InpatientSettlement' })
@@ -378,7 +378,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InpatientSettlementApi.getInpatientSettlementPage(queryParams)
+    const data = await InpatientSettlementApi.getInpatientSettlementPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -441,7 +441,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InpatientSettlementApi.exportInpatientSettlement(queryParams)
+    const data = await InpatientSettlementApi.exportInpatientSettlement(cleanHospitalQueryParams(queryParams))
     download.excel(data, '住院结算.xls')
   } catch {
   } finally {

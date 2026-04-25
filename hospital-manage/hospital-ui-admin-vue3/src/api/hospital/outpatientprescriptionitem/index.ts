@@ -1,5 +1,4 @@
 import request from '@/config/axios'
-import type { Dayjs } from 'dayjs';
 
 /** 处方明细信息 */
 export interface OutpatientPrescriptionItem {

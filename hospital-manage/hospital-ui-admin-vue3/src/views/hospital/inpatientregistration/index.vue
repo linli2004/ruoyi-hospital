@@ -294,7 +294,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InpatientRegistrationApi, InpatientRegistration } from '@/api/hospital/inpatientregistration'
 import InpatientRegistrationForm from './InpatientRegistrationForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 住院登记 列表 */
 defineOptions({ name: 'InpatientRegistration' })
@@ -334,7 +334,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InpatientRegistrationApi.getInpatientRegistrationPage(queryParams)
+    const data = await InpatientRegistrationApi.getInpatientRegistrationPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -397,7 +397,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InpatientRegistrationApi.exportInpatientRegistration(queryParams)
+    const data = await InpatientRegistrationApi.exportInpatientRegistration(cleanHospitalQueryParams(queryParams))
     download.excel(data, '住院登记.xls')
   } catch {
   } finally {

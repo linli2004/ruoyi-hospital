@@ -224,7 +224,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { SupplierApi, Supplier } from '@/api/hospital/supplier'
 import SupplierForm from './SupplierForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 供应商 列表 */
 defineOptions({ name: 'Supplier' })
@@ -259,7 +259,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await SupplierApi.getSupplierPage(queryParams)
+    const data = await SupplierApi.getSupplierPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -322,7 +322,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await SupplierApi.exportSupplier(queryParams)
+    const data = await SupplierApi.exportSupplier(cleanHospitalQueryParams(queryParams))
     download.excel(data, '供应商.xls')
   } catch {
   } finally {

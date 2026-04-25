@@ -283,7 +283,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InspectionApplyApi, InspectionApply } from '@/api/hospital/inspectionapply'
 import InspectionApplyForm from './InspectionApplyForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 检验申请 列表 */
 defineOptions({ name: 'InspectionApply' })
@@ -322,7 +322,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InspectionApplyApi.getInspectionApplyPage(queryParams)
+    const data = await InspectionApplyApi.getInspectionApplyPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -385,7 +385,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InspectionApplyApi.exportInspectionApply(queryParams)
+    const data = await InspectionApplyApi.exportInspectionApply(cleanHospitalQueryParams(queryParams))
     download.excel(data, '检验申请.xls')
   } catch {
   } finally {

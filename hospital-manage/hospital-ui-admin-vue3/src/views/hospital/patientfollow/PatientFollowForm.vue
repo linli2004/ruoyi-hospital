@@ -57,14 +57,12 @@
 </template>
 <script setup lang="ts">
 import { PatientFollowApi, PatientFollow } from '@/api/hospital/patientfollow'
-import { useUserStoreWithOut } from '@/store/modules/user'
 
 /** 患者随访 表单 */
 defineOptions({ name: 'PatientFollowForm' })
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
-const userStore = useUserStoreWithOut() // 用户存储
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题

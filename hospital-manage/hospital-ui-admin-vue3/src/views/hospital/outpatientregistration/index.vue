@@ -262,7 +262,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { OutpatientRegistrationApi, OutpatientRegistration } from '@/api/hospital/outpatientregistration'
 import OutpatientRegistrationForm from './OutpatientRegistrationForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 门诊挂号 列表 */
 defineOptions({ name: 'OutpatientRegistration' })
@@ -300,7 +300,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await OutpatientRegistrationApi.getOutpatientRegistrationPage(queryParams)
+    const data = await OutpatientRegistrationApi.getOutpatientRegistrationPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -363,7 +363,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await OutpatientRegistrationApi.exportOutpatientRegistration(queryParams)
+    const data = await OutpatientRegistrationApi.exportOutpatientRegistration(cleanHospitalQueryParams(queryParams))
     download.excel(data, '门诊挂号.xls')
   } catch {
   } finally {

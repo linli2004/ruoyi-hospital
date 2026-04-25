@@ -280,7 +280,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { DrugApi, Drug } from '@/api/hospital/drug'
 import DrugForm from './DrugForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 药品 列表 */
 defineOptions({ name: 'Drug' })
@@ -320,7 +320,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await DrugApi.getDrugPage(queryParams)
+    const data = await DrugApi.getDrugPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -383,7 +383,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await DrugApi.exportDrug(queryParams)
+    const data = await DrugApi.exportDrug(cleanHospitalQueryParams(queryParams))
     download.excel(data, '药品.xls')
   } catch {
   } finally {

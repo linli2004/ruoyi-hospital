@@ -301,7 +301,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { OutpatientPrescriptionApi, OutpatientPrescription } from '@/api/hospital/outpatientprescription'
 import OutpatientPrescriptionForm from './OutpatientPrescriptionForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 门诊处方 列表 */
 defineOptions({ name: 'OutpatientPrescription' })
@@ -341,7 +341,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await OutpatientPrescriptionApi.getOutpatientPrescriptionPage(queryParams)
+    const data = await OutpatientPrescriptionApi.getOutpatientPrescriptionPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -404,7 +404,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await OutpatientPrescriptionApi.exportOutpatientPrescription(queryParams)
+    const data = await OutpatientPrescriptionApi.exportOutpatientPrescription(cleanHospitalQueryParams(queryParams))
     download.excel(data, '门诊处方.xls')
   } catch {
   } finally {

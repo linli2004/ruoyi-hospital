@@ -89,14 +89,12 @@
 </template>
 <script setup lang="ts">
 import { InpatientSettlementApi, InpatientSettlement } from '@/api/hospital/inpatientsettlement'
-import { useUserStoreWithOut } from '@/store/modules/user'
 
 /** 住院结算 表单 */
 defineOptions({ name: 'InpatientSettlementForm' })
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
-const userStore = useUserStoreWithOut() // 用户存储
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题

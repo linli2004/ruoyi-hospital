@@ -272,7 +272,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InpatientAdviceApi, InpatientAdvice } from '@/api/hospital/inpatientadvice'
 import InpatientAdviceForm from './InpatientAdviceForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 住院医嘱 列表 */
 defineOptions({ name: 'InpatientAdvice' })
@@ -310,7 +310,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InpatientAdviceApi.getInpatientAdvicePage(queryParams)
+    const data = await InpatientAdviceApi.getInpatientAdvicePage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -373,7 +373,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InpatientAdviceApi.exportInpatientAdvice(queryParams)
+    const data = await InpatientAdviceApi.exportInpatientAdvice(cleanHospitalQueryParams(queryParams))
     download.excel(data, '住院医嘱.xls')
   } catch {
   } finally {

@@ -259,7 +259,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { OutpatientMedicalRecordApi, OutpatientMedicalRecord } from '@/api/hospital/outpatientmedicalrecord'
 import OutpatientMedicalRecordForm from './OutpatientMedicalRecordForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 门诊病历 列表 */
 defineOptions({ name: 'OutpatientMedicalRecord' })
@@ -297,7 +297,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await OutpatientMedicalRecordApi.getOutpatientMedicalRecordPage(queryParams)
+    const data = await OutpatientMedicalRecordApi.getOutpatientMedicalRecordPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -360,7 +360,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await OutpatientMedicalRecordApi.exportOutpatientMedicalRecord(queryParams)
+    const data = await OutpatientMedicalRecordApi.exportOutpatientMedicalRecord(cleanHospitalQueryParams(queryParams))
     download.excel(data, '门诊病历.xls')
   } catch {
   } finally {

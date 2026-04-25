@@ -230,7 +230,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InpatientNursingRecordApi, InpatientNursingRecord } from '@/api/hospital/inpatientnursingrecord'
 import InpatientNursingRecordForm from './InpatientNursingRecordForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 住院护理记录 列表 */
 defineOptions({ name: 'InpatientNursingRecord' })
@@ -266,7 +266,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InpatientNursingRecordApi.getInpatientNursingRecordPage(queryParams)
+    const data = await InpatientNursingRecordApi.getInpatientNursingRecordPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -329,7 +329,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InpatientNursingRecordApi.exportInpatientNursingRecord(queryParams)
+    const data = await InpatientNursingRecordApi.exportInpatientNursingRecord(cleanHospitalQueryParams(queryParams))
     download.excel(data, '住院护理记录.xls')
   } catch {
   } finally {

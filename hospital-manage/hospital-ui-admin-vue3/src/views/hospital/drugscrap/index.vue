@@ -237,7 +237,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { DrugScrapApi, DrugScrap } from '@/api/hospital/drugscrap'
 import DrugScrapForm from './DrugScrapForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 药品报废 列表 */
 defineOptions({ name: 'DrugScrap' })
@@ -272,7 +272,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await DrugScrapApi.getDrugScrapPage(queryParams)
+    const data = await DrugScrapApi.getDrugScrapPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -335,7 +335,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await DrugScrapApi.exportDrugScrap(queryParams)
+    const data = await DrugScrapApi.exportDrugScrap(cleanHospitalQueryParams(queryParams))
     download.excel(data, '药品报废.xls')
   } catch {
   } finally {

@@ -253,7 +253,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { PatientApi, Patient } from '@/api/hospital/patient'
 import PatientForm from './PatientForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 患者信息 列表 */
 defineOptions({ name: 'Patient' })
@@ -290,7 +290,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await PatientApi.getPatientPage(queryParams)
+    const data = await PatientApi.getPatientPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -361,7 +361,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await PatientApi.exportPatient(queryParams)
+    const data = await PatientApi.exportPatient(cleanHospitalQueryParams(queryParams))
     download.excel(data, '患者信息.xls')
   } catch {
   } finally {

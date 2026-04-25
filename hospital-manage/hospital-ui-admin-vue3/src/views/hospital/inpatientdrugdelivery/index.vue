@@ -269,7 +269,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InpatientDrugDeliveryApi, InpatientDrugDelivery } from '@/api/hospital/inpatientdrugdelivery'
 import InpatientDrugDeliveryForm from './InpatientDrugDeliveryForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 住院发药 列表 */
 defineOptions({ name: 'InpatientDrugDelivery' })
@@ -308,7 +308,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InpatientDrugDeliveryApi.getInpatientDrugDeliveryPage(queryParams)
+    const data = await InpatientDrugDeliveryApi.getInpatientDrugDeliveryPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -371,7 +371,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InpatientDrugDeliveryApi.exportInpatientDrugDelivery(queryParams)
+    const data = await InpatientDrugDeliveryApi.exportInpatientDrugDelivery(cleanHospitalQueryParams(queryParams))
     download.excel(data, '住院发药.xls')
   } catch {
   } finally {

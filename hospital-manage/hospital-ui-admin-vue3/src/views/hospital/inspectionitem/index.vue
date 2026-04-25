@@ -207,7 +207,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InspectionItemApi, InspectionItem } from '@/api/hospital/inspectionitem'
 import InspectionItemForm from './InspectionItemForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 检验项目 列表 */
 defineOptions({ name: 'InspectionItem' })
@@ -240,7 +240,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InspectionItemApi.getInspectionItemPage(queryParams)
+    const data = await InspectionItemApi.getInspectionItemPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -303,7 +303,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InspectionItemApi.exportInspectionItem(queryParams)
+    const data = await InspectionItemApi.exportInspectionItem(cleanHospitalQueryParams(queryParams))
     download.excel(data, '检验项目.xls')
   } catch {
   } finally {

@@ -220,7 +220,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { InpatientCourseRecordApi, InpatientCourseRecord } from '@/api/hospital/inpatientcourserecord'
 import InpatientCourseRecordForm from './InpatientCourseRecordForm.vue'
-import { resetQueryParams } from '@/utils/hospitalSearch'
+import { cleanHospitalQueryParams, resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 病程记录 列表 */
 defineOptions({ name: 'InpatientCourseRecord' })
@@ -255,7 +255,7 @@ const exportLoading = ref(false) // 导出的加载中
 const getList = async () => {
   loading.value = true
   try {
-    const data = await InpatientCourseRecordApi.getInpatientCourseRecordPage(queryParams)
+    const data = await InpatientCourseRecordApi.getInpatientCourseRecordPage(cleanHospitalQueryParams(queryParams))
     list.value = data.list
     total.value = data.total
   } finally {
@@ -318,7 +318,7 @@ const handleExport = async () => {
     await message.exportConfirm()
     // 发起导出
     exportLoading.value = true
-    const data = await InpatientCourseRecordApi.exportInpatientCourseRecord(queryParams)
+    const data = await InpatientCourseRecordApi.exportInpatientCourseRecord(cleanHospitalQueryParams(queryParams))
     download.excel(data, '病程记录.xls')
   } catch {
   } finally {
