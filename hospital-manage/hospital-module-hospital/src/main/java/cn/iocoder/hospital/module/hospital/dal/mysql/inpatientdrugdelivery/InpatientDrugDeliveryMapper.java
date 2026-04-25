@@ -31,9 +31,9 @@ public interface InpatientDrugDeliveryMapper extends BaseMapperX<InpatientDrugDe
                 .betweenIfPresent(InpatientDrugDeliveryDO::getDeliveryTime, reqVO.getDeliveryTime())
                 .eqIfPresent(InpatientDrugDeliveryDO::getPharmacistId, reqVO.getPharmacistId())
                 .eqIfPresent(InpatientDrugDeliveryDO::getNurseId, reqVO.getNurseId())
-                .eqIfPresent(InpatientDrugDeliveryDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InpatientDrugDeliveryDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InpatientDrugDeliveryDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InpatientDrugDeliveryDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InpatientDrugDeliveryDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InpatientDrugDeliveryDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InpatientDrugDeliveryDO::getDeliveryId));
     }

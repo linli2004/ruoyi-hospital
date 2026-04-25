@@ -31,9 +31,9 @@ public interface OutpatientPrescriptionItemMapper extends BaseMapperX<Outpatient
                 .eqIfPresent(OutpatientPrescriptionItemDO::getQuantity, reqVO.getQuantity())
                 .eqIfPresent(OutpatientPrescriptionItemDO::getUnitPrice, reqVO.getUnitPrice())
                 .eqIfPresent(OutpatientPrescriptionItemDO::getTotalPrice, reqVO.getTotalPrice())
-                .eqIfPresent(OutpatientPrescriptionItemDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(OutpatientPrescriptionItemDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(OutpatientPrescriptionItemDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(OutpatientPrescriptionItemDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(OutpatientPrescriptionItemDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(OutpatientPrescriptionItemDO::getRemark, reqVO.getRemark())
                 .orderByDesc(OutpatientPrescriptionItemDO::getItemId));
     }

@@ -25,9 +25,9 @@ public interface PatientFollowMapper extends BaseMapperX<PatientFollowDO> {
                 .eqIfPresent(PatientFollowDO::getFollowContent, reqVO.getFollowContent())
                 .betweenIfPresent(PatientFollowDO::getNextFollowTime, reqVO.getNextFollowTime())
                 .eqIfPresent(PatientFollowDO::getFollowUserId, reqVO.getFollowUserId())
-                .eqIfPresent(PatientFollowDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(PatientFollowDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(PatientFollowDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(PatientFollowDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(PatientFollowDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(PatientFollowDO::getRemark, reqVO.getRemark())
                 .orderByDesc(PatientFollowDO::getFollowId));
     }

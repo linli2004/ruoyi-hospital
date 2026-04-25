@@ -25,9 +25,9 @@ public interface InspectionItemMapper extends BaseMapperX<InspectionItemDO> {
                 .eqIfPresent(InspectionItemDO::getItemPrice, reqVO.getItemPrice())
                 .eqIfPresent(InspectionItemDO::getItemDesc, reqVO.getItemDesc())
                 .eqIfPresent(InspectionItemDO::getStatus, reqVO.getStatus())
-                .eqIfPresent(InspectionItemDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InspectionItemDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InspectionItemDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InspectionItemDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InspectionItemDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InspectionItemDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InspectionItemDO::getItemId));
     }

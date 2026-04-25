@@ -29,9 +29,9 @@ public interface DrugOutboundMapper extends BaseMapperX<DrugOutboundDO> {
                 .betweenIfPresent(DrugOutboundDO::getOutboundTime, reqVO.getOutboundTime())
                 .eqIfPresent(DrugOutboundDO::getOutboundUserId, reqVO.getOutboundUserId())
                 .eqIfPresent(DrugOutboundDO::getReceiveUserId, reqVO.getReceiveUserId())
-                .eqIfPresent(DrugOutboundDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(DrugOutboundDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(DrugOutboundDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(DrugOutboundDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(DrugOutboundDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(DrugOutboundDO::getRemark, reqVO.getRemark())
                 .orderByDesc(DrugOutboundDO::getOutboundId));
     }

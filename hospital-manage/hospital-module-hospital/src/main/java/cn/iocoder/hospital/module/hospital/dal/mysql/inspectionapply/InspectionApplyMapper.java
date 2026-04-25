@@ -31,9 +31,9 @@ public interface InspectionApplyMapper extends BaseMapperX<InspectionApplyDO> {
                 .eqIfPresent(InspectionApplyDO::getStatus, reqVO.getStatus())
                 .eqIfPresent(InspectionApplyDO::getInspectionUserId, reqVO.getInspectionUserId())
                 .betweenIfPresent(InspectionApplyDO::getCompleteTime, reqVO.getCompleteTime())
-                .eqIfPresent(InspectionApplyDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InspectionApplyDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InspectionApplyDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InspectionApplyDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InspectionApplyDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InspectionApplyDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InspectionApplyDO::getApplyId));
     }

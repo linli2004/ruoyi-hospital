@@ -27,9 +27,9 @@ public interface InpatientCourseRecordMapper extends BaseMapperX<InpatientCourse
                 .eqIfPresent(InpatientCourseRecordDO::getTemperature, reqVO.getTemperature())
                 .eqIfPresent(InpatientCourseRecordDO::getBloodPressure, reqVO.getBloodPressure())
                 .eqIfPresent(InpatientCourseRecordDO::getHeartRate, reqVO.getHeartRate())
-                .eqIfPresent(InpatientCourseRecordDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InpatientCourseRecordDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InpatientCourseRecordDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InpatientCourseRecordDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InpatientCourseRecordDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InpatientCourseRecordDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InpatientCourseRecordDO::getCourseId));
     }

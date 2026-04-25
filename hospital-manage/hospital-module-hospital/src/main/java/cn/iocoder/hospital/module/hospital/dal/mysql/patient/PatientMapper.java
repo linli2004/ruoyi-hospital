@@ -29,7 +29,9 @@ public interface PatientMapper extends BaseMapperX<PatientDO> {
                 .eqIfPresent(PatientDO::getPastMedicalHistory, reqVO.getPastMedicalHistory())
                 .eqIfPresent(PatientDO::getPatientType, reqVO.getPatientType())
                 .eqIfPresent(PatientDO::getStatus, reqVO.getStatus())
+                .eqIfPresent(PatientDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(PatientDO::getCreateTime, reqVO.getCreateTime())
+                .eqIfPresent(PatientDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(PatientDO::getRemark, reqVO.getRemark())
                 .orderByDesc(PatientDO::getPatientId));
     }

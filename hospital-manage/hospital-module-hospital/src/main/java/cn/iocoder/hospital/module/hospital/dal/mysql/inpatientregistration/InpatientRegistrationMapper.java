@@ -32,9 +32,9 @@ public interface InpatientRegistrationMapper extends BaseMapperX<InpatientRegist
                 .betweenIfPresent(InpatientRegistrationDO::getDischargeTime, reqVO.getDischargeTime())
                 .eqIfPresent(InpatientRegistrationDO::getDischargeDiagnosis, reqVO.getDischargeDiagnosis())
                 .eqIfPresent(InpatientRegistrationDO::getDischargeSuggest, reqVO.getDischargeSuggest())
-                .eqIfPresent(InpatientRegistrationDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InpatientRegistrationDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InpatientRegistrationDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InpatientRegistrationDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InpatientRegistrationDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InpatientRegistrationDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InpatientRegistrationDO::getInpatientId));
     }

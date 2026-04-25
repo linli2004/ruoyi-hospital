@@ -33,9 +33,9 @@ public interface OutpatientChargeMapper extends BaseMapperX<OutpatientChargeDO> 
                 .eqIfPresent(OutpatientChargeDO::getRefundReason, reqVO.getRefundReason())
                 .eqIfPresent(OutpatientChargeDO::getChargeUserId, reqVO.getChargeUserId())
                 .eqIfPresent(OutpatientChargeDO::getInvoiceNo, reqVO.getInvoiceNo())
-                .eqIfPresent(OutpatientChargeDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(OutpatientChargeDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(OutpatientChargeDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(OutpatientChargeDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(OutpatientChargeDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(OutpatientChargeDO::getRemark, reqVO.getRemark())
                 .orderByDesc(OutpatientChargeDO::getChargeId));
     }

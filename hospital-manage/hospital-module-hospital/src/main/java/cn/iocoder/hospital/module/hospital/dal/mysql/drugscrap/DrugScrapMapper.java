@@ -27,9 +27,9 @@ public interface DrugScrapMapper extends BaseMapperX<DrugScrapDO> {
                 .eqIfPresent(DrugScrapDO::getScrapUserId, reqVO.getScrapUserId())
                 .eqIfPresent(DrugScrapDO::getApproveUserId, reqVO.getApproveUserId())
                 .betweenIfPresent(DrugScrapDO::getApproveTime, reqVO.getApproveTime())
-                .eqIfPresent(DrugScrapDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(DrugScrapDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(DrugScrapDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(DrugScrapDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(DrugScrapDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(DrugScrapDO::getRemark, reqVO.getRemark())
                 .orderByDesc(DrugScrapDO::getScrapId));
     }

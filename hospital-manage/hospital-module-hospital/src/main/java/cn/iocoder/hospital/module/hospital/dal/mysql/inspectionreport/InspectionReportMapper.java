@@ -28,9 +28,9 @@ public interface InspectionReportMapper extends BaseMapperX<InspectionReportDO> 
                 .eqIfPresent(InspectionReportDO::getResultDesc, reqVO.getResultDesc())
                 .betweenIfPresent(InspectionReportDO::getReportTime, reqVO.getReportTime())
                 .eqIfPresent(InspectionReportDO::getCheckUserId, reqVO.getCheckUserId())
-                .eqIfPresent(InspectionReportDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InspectionReportDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InspectionReportDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InspectionReportDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InspectionReportDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InspectionReportDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InspectionReportDO::getReportId));
     }

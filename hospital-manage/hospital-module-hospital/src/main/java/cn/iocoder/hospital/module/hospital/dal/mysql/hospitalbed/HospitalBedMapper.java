@@ -25,9 +25,9 @@ public interface HospitalBedMapper extends BaseMapperX<HospitalBedDO> {
                 .eqIfPresent(HospitalBedDO::getBedPrice, reqVO.getBedPrice())
                 .eqIfPresent(HospitalBedDO::getStatus, reqVO.getStatus())
                 .eqIfPresent(HospitalBedDO::getCurrentPatientId, reqVO.getCurrentPatientId())
-                .eqIfPresent(HospitalBedDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(HospitalBedDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(HospitalBedDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(HospitalBedDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(HospitalBedDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(HospitalBedDO::getRemark, reqVO.getRemark())
                 .orderByDesc(HospitalBedDO::getBedId));
     }

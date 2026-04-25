@@ -66,12 +66,14 @@
 </template>
 <script setup lang="ts">
 import { PatientApi, Patient } from '@/api/hospital/patient'
+import { useUserStoreWithOut } from '@/store/modules/user'
 
 /** 患者信息 表单 */
 defineOptions({ name: 'PatientForm' })
 
 const { t } = useI18n() // 国际化
 const message = useMessage() // 消息弹窗
+const userStore = useUserStoreWithOut() // 用户存储
 
 const dialogVisible = ref(false) // 弹窗的是否展示
 const dialogTitle = ref('') // 弹窗的标题
@@ -111,6 +113,10 @@ const open = async (type: string, id?: number) => {
   dialogTitle.value = t('action.' + type)
   formType.value = type
   resetForm()
+  // 新增时，自动填充创建者为当前登录用户
+  if (type === 'create') {
+    formData.value.createBy = userStore.getUser.nickname || 'admin'
+  }
   // 修改时，设置数据
   if (id) {
     formLoading.value = true

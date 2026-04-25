@@ -32,7 +32,9 @@ public interface DrugMapper extends BaseMapperX<DrugDO> {
                 .betweenIfPresent(DrugDO::getExpireDate, reqVO.getExpireDate())
                 .eqIfPresent(DrugDO::getAllergyTips, reqVO.getAllergyTips())
                 .eqIfPresent(DrugDO::getStatus, reqVO.getStatus())
+                .eqIfPresent(DrugDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(DrugDO::getCreateTime, reqVO.getCreateTime())
+                .eqIfPresent(DrugDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(DrugDO::getRemark, reqVO.getRemark())
                 .orderByDesc(DrugDO::getDrugId));
     }

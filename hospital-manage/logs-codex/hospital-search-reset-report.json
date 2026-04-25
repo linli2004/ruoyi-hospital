@@ -1,0 +1,678 @@
+{
+  "generatedAt": "2026-04-25T06:04:19.469Z",
+  "runId": "codex95888735",
+  "remark": "codex95888735 row 1",
+  "totalBusinesses": 22,
+  "passed": 22,
+  "failed": [],
+  "categories": {
+    "????/???": [
+      "?????"
+    ],
+    "??/??": [
+      "????",
+      "????",
+      "????",
+      "????"
+    ],
+    "????": [
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????",
+      "????"
+    ]
+  },
+  "results": [
+    {
+      "category": "????/???",
+      "name": "?????",
+      "route": "/hospital/supplier",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/supplier/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 12,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "??/??",
+      "name": "????",
+      "route": "/hospital/drug",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/drug/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/patient",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/patient/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 11,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/bed",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/bed/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/outpatient-registration",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/outpatient-registration/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/outpatient-medical-record",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/outpatient-medical-record/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/outpatient-prescription",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/outpatient-prescription/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/outpatient-prescription-item",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/outpatient-prescription-item/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/outpatient-charge",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/outpatient-charge/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inpatient-registration",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inpatient-registration/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inpatient-advice",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inpatient-advice/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inpatient-course-record",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inpatient-course-record/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inpatient-drug-delivery",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inpatient-drug-delivery/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inpatient-nursing-record",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inpatient-nursing-record/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inpatient-settlement",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inpatient-settlement/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inspection-item",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inspection-item/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inspection-apply",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inspection-apply/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/inspection-report",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/inspection-report/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "??/??",
+      "name": "????",
+      "route": "/hospital/drug-inbound",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/drug-inbound/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "??/??",
+      "name": "????",
+      "route": "/hospital/drug-outbound",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/drug-outbound/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "??/??",
+      "name": "????",
+      "route": "/hospital/drug-scrap",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/drug-scrap/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 9,
+      "visibleAfterReset": [
+        "codex95888735 row 9",
+        "codex95888735 row 8",
+        "codex95888735 row 7"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    },
+    {
+      "category": "????",
+      "name": "????",
+      "route": "/hospital/patient-follow",
+      "endpoint": "http://127.0.0.1:48080/admin-api/hospital/patient-follow/page",
+      "searchParams": {
+        "remark": "codex95888735 row 1"
+      },
+      "resetParams": {
+        "pageNo": 1,
+        "pageSize": 10
+      },
+      "filteredTotal": 1,
+      "resetTotal": 10,
+      "visibleAfterReset": [
+        "codex95888735 row 10",
+        "codex95888735 row 9",
+        "codex95888735 row 8"
+      ],
+      "checks": {
+        "searchCode": true,
+        "searchFound": true,
+        "creatorSearchFound": true,
+        "updaterSearchFound": true,
+        "resetCode": true,
+        "resetRestoredList": true
+      },
+      "ok": true
+    }
+  ]
+}

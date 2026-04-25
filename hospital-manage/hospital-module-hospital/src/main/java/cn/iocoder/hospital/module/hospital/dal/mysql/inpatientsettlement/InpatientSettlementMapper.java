@@ -37,9 +37,9 @@ public interface InpatientSettlementMapper extends BaseMapperX<InpatientSettleme
                 .betweenIfPresent(InpatientSettlementDO::getSettlementTime, reqVO.getSettlementTime())
                 .eqIfPresent(InpatientSettlementDO::getSettlementUserId, reqVO.getSettlementUserId())
                 .eqIfPresent(InpatientSettlementDO::getInvoiceNo, reqVO.getInvoiceNo())
-                .eqIfPresent(InpatientSettlementDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InpatientSettlementDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InpatientSettlementDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InpatientSettlementDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InpatientSettlementDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InpatientSettlementDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InpatientSettlementDO::getSettlementId));
     }

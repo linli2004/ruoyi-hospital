@@ -27,9 +27,9 @@ public interface SupplierMapper extends BaseMapperX<SupplierDO> {
                 .eqIfPresent(SupplierDO::getQualificationExpire, reqVO.getQualificationExpire())
                 .eqIfPresent(SupplierDO::getCreditRating, reqVO.getCreditRating())
                 .eqIfPresent(SupplierDO::getStatus, reqVO.getStatus())
-                .eqIfPresent(SupplierDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(SupplierDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(SupplierDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(SupplierDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(SupplierDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(SupplierDO::getRemark, reqVO.getRemark())
                 .orderByDesc(SupplierDO::getSupplierId));
     }

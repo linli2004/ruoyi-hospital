@@ -61,8 +61,12 @@ service.interceptors.request.use(
     }
     // 设置租户
     if (tenantEnable && tenantEnable === 'true') {
-      const tenantId = getTenantId()
-      if (tenantId) config.headers['tenant-id'] = tenantId
+      let tenantId = getTenantId()
+      // 如果没有租户ID，使用默认租户ID 1
+      if (!tenantId) {
+        tenantId = 1
+      }
+      config.headers['tenant-id'] = tenantId
       // 只有登录时，才设置 visit-tenant-id 访问租户
       const visitTenantId = getVisitTenantId()
       if (config.headers.Authorization && visitTenantId) {

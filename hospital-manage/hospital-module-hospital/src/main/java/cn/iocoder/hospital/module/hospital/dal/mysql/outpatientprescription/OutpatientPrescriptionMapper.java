@@ -32,9 +32,9 @@ public interface OutpatientPrescriptionMapper extends BaseMapperX<OutpatientPres
                 .betweenIfPresent(OutpatientPrescriptionDO::getCheckTime, reqVO.getCheckTime())
                 .betweenIfPresent(OutpatientPrescriptionDO::getTakeMedicineTime, reqVO.getTakeMedicineTime())
                 .eqIfPresent(OutpatientPrescriptionDO::getTakeMedicineUserId, reqVO.getTakeMedicineUserId())
-                .eqIfPresent(OutpatientPrescriptionDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(OutpatientPrescriptionDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(OutpatientPrescriptionDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(OutpatientPrescriptionDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(OutpatientPrescriptionDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(OutpatientPrescriptionDO::getRemark, reqVO.getRemark())
                 .orderByDesc(OutpatientPrescriptionDO::getPrescriptionId));
     }

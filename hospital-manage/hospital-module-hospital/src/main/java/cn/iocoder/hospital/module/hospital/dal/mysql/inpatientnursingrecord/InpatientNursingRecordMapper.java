@@ -28,9 +28,9 @@ public interface InpatientNursingRecordMapper extends BaseMapperX<InpatientNursi
                 .eqIfPresent(InpatientNursingRecordDO::getHeartRate, reqVO.getHeartRate())
                 .eqIfPresent(InpatientNursingRecordDO::getRespiratoryRate, reqVO.getRespiratoryRate())
                 .eqIfPresent(InpatientNursingRecordDO::getNursingContent, reqVO.getNursingContent())
-                .eqIfPresent(InpatientNursingRecordDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InpatientNursingRecordDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InpatientNursingRecordDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InpatientNursingRecordDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InpatientNursingRecordDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InpatientNursingRecordDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InpatientNursingRecordDO::getNursingId));
     }

@@ -30,9 +30,9 @@ public interface InpatientAdviceMapper extends BaseMapperX<InpatientAdviceDO> {
                 .eqIfPresent(InpatientAdviceDO::getStatus, reqVO.getStatus())
                 .eqIfPresent(InpatientAdviceDO::getExecuteUserId, reqVO.getExecuteUserId())
                 .betweenIfPresent(InpatientAdviceDO::getExecuteTime, reqVO.getExecuteTime())
-                .eqIfPresent(InpatientAdviceDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(InpatientAdviceDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(InpatientAdviceDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(InpatientAdviceDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(InpatientAdviceDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(InpatientAdviceDO::getRemark, reqVO.getRemark())
                 .orderByDesc(InpatientAdviceDO::getAdviceId));
     }

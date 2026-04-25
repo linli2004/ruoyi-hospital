@@ -237,6 +237,7 @@ import { dateFormatter } from '@/utils/formatTime'
 import download from '@/utils/download'
 import { DrugScrapApi, DrugScrap } from '@/api/hospital/drugscrap'
 import DrugScrapForm from './DrugScrapForm.vue'
+import { resetQueryParams } from '@/utils/hospitalSearch'
 
 /** 药品报废 列表 */
 defineOptions({ name: 'DrugScrap' })
@@ -247,7 +248,7 @@ const { t } = useI18n() // 国际化
 const loading = ref(true) // 列表的加载中
 const list = ref<DrugScrap[]>([]) // 列表的数据
 const total = ref(0) // 列表的总页数
-const queryParams = reactive({
+const createDefaultQueryParams = () => ({
   pageNo: 1,
   pageSize: 10,
   scrapNo: undefined,
@@ -263,6 +264,7 @@ const queryParams = reactive({
   updateBy: undefined,
   remark: undefined
 })
+const queryParams = reactive(createDefaultQueryParams())
 const queryFormRef = ref() // 搜索的表单
 const exportLoading = ref(false) // 导出的加载中
 
@@ -286,7 +288,7 @@ const handleQuery = () => {
 
 /** 重置按钮操作 */
 const resetQuery = () => {
-  queryFormRef.value.resetFields()
+  resetQueryParams(queryParams, createDefaultQueryParams, queryFormRef)
   handleQuery()
 }
 

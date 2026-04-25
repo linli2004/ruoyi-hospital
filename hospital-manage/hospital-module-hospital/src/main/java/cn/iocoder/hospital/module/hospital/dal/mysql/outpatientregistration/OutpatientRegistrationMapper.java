@@ -30,9 +30,9 @@ public interface OutpatientRegistrationMapper extends BaseMapperX<OutpatientRegi
                 .eqIfPresent(OutpatientRegistrationDO::getStatus, reqVO.getStatus())
                 .eqIfPresent(OutpatientRegistrationDO::getCancelReason, reqVO.getCancelReason())
                 .eqIfPresent(OutpatientRegistrationDO::getRegistrationUserId, reqVO.getRegistrationUserId())
-                .eqIfPresent(OutpatientRegistrationDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(OutpatientRegistrationDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(OutpatientRegistrationDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(OutpatientRegistrationDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(OutpatientRegistrationDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(OutpatientRegistrationDO::getRemark, reqVO.getRemark())
                 .orderByDesc(OutpatientRegistrationDO::getRegistrationId));
     }

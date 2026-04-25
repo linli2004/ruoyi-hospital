@@ -30,9 +30,9 @@ public interface OutpatientMedicalRecordMapper extends BaseMapperX<OutpatientMed
                 .eqIfPresent(OutpatientMedicalRecordDO::getDiagnosisCode, reqVO.getDiagnosisCode())
                 .eqIfPresent(OutpatientMedicalRecordDO::getTreatmentSuggest, reqVO.getTreatmentSuggest())
                 .betweenIfPresent(OutpatientMedicalRecordDO::getRevisitTime, reqVO.getRevisitTime())
-                .eqIfPresent(OutpatientMedicalRecordDO::getCreator, reqVO.getCreateBy())
+                .eqIfPresent(OutpatientMedicalRecordDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(OutpatientMedicalRecordDO::getCreateTime, reqVO.getCreateTime())
-                .eqIfPresent(OutpatientMedicalRecordDO::getUpdater, reqVO.getUpdateBy())
+                .eqIfPresent(OutpatientMedicalRecordDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(OutpatientMedicalRecordDO::getRemark, reqVO.getRemark())
                 .orderByDesc(OutpatientMedicalRecordDO::getMedicalRecordId));
     }

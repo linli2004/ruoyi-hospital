@@ -30,7 +30,9 @@ public interface DrugInboundMapper extends BaseMapperX<DrugInboundDO> {
                 .eqIfPresent(DrugInboundDO::getInboundUserId, reqVO.getInboundUserId())
                 .eqIfPresent(DrugInboundDO::getCheckUserId, reqVO.getCheckUserId())
                 .betweenIfPresent(DrugInboundDO::getCheckTime, reqVO.getCheckTime())
+                .eqIfPresent(DrugInboundDO::getCreateBy, reqVO.getCreateBy())
                 .betweenIfPresent(DrugInboundDO::getCreateTime, reqVO.getCreateTime())
+                .eqIfPresent(DrugInboundDO::getUpdateBy, reqVO.getUpdateBy())
                 .eqIfPresent(DrugInboundDO::getRemark, reqVO.getRemark())
                 .orderByDesc(DrugInboundDO::getInboundId));
     }
