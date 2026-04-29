@@ -1,0 +1,3 @@
+cn.iocoder.hospital.framework.datasource.config.hospitalDataSourceAutoConfiguration
+cn.iocoder.hospital.framework.mybatis.config.hospitalMybatisAutoConfiguration
+cn.iocoder.hospital.framework.translate.config.hospitalTranslateAutoConfiguration

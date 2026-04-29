@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <parent>
+        <groupId>cn.iocoder.boot</groupId>
+        <artifactId>hospital-framework</artifactId>
+        <version>2026.01-SNAPSHOT</version>
+    </parent>
+    <modelVersion>4.0.0</modelVersion>
+    <artifactId>hospital-spring-boot-starter-websocket</artifactId>
+    <packaging>jar</packaging>
+
+    <name>${project.artifactId}</name>
+    <description>Desc</description>
+    <url>https://github.com/YunaiV/hospital-manage</url>
+
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.iocoder.boot</groupId>
+            <artifactId>hospital-common</artifactId>
+        </dependency>
+
+        <!-- Web 鐩稿叧 -->
+        <dependency>
+            <!-- 涓轰粈涔堟槸 websocket 渚濊禆 security 鍛紵鑰屼笉鏄?security 鎷撳睍 websocket 鍛紵
+                 鍥犱负 websocket 鍜?LoginUser 褰撳墠鐧诲綍鐨勭敤鎴锋湁涓€瀹氱殑鐩稿叧鎬э紝鍏蜂綋鍙 WebSocketSessionManagerImpl 閫昏緫銆?
+                 濡傛灉璁?security 鎷撳睍 websocket 鐨勮瘽锛屼細瀵艰嚧 websocket 缁勪欢鐨勫皝瑁呭緢鏁ｏ紝杩涜€屽澶х悊瑙ｆ垚鏈€?
+            -->
+            <groupId>cn.iocoder.boot</groupId>
+            <artifactId>hospital-spring-boot-starter-security</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-websocket</artifactId>
+        </dependency>
+
+        <!-- 娑堟伅闃熷垪鐩稿叧 -->
+        <dependency>
+            <groupId>cn.iocoder.boot</groupId>
+            <artifactId>hospital-spring-boot-starter-mq</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.kafka</groupId>
+            <artifactId>spring-kafka</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.amqp</groupId>
+            <artifactId>spring-rabbit</artifactId>
+            <optional>true</optional>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.rocketmq</groupId>
+            <artifactId>rocketmq-spring-boot-starter</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- 涓氬姟缁勪欢 -->
+        <dependency>
+            <!-- 涓轰粈涔堣渚濊禆 tenant 缁勪欢锛?
+                鍥犱负骞挎挱鏌愪釜绫诲瀷鐨勭敤鎴锋椂鍊欙紝闇€瑕佹牴鎹鎴疯繃婊や笅锛岄伩鍏嶅箍鎾埌鍒殑绉熸埛锛?
+            -->
+            <groupId>cn.iocoder.boot</groupId>
+            <artifactId>hospital-spring-boot-starter-biz-tenant</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+</project>
+

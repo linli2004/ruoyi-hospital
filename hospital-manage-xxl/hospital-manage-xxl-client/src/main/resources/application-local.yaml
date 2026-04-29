@@ -1,0 +1,13 @@
+server:
+  port: ${SERVER_PORT:8091}
+
+hospital:
+  api-encrypt:
+    enable: false
+  tenant:
+    enable: false
+
+logging:
+  level:
+    root: INFO
+    cn.iocoder.hospital.manage.xxl: DEBUG

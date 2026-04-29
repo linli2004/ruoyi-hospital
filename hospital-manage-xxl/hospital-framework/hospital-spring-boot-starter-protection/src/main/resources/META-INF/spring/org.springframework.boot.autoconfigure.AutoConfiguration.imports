@@ -1,0 +1,4 @@
+cn.iocoder.hospital.framework.idempotent.config.hospitalIdempotentConfiguration
+cn.iocoder.hospital.framework.lock4j.config.hospitalLock4jConfiguration
+cn.iocoder.hospital.framework.ratelimiter.config.hospitalRateLimiterConfiguration
+cn.iocoder.hospital.framework.signature.config.hospitalApiSignatureAutoConfiguration

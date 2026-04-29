@@ -1,0 +1,15 @@
+.git
+.idea
+.vscode
+target
+**/target
+**/.m2
+**/.m2repo
+**/runtime-logs
+**/*.log
+hospital-manage/hospital-ui-admin-vue3/node_modules
+hospital-manage/hospital-ui-admin-vue3/dist
+hospital-manage-xxl/hospital-manage-xxl-client/client.out.log
+hospital-manage-xxl/hospital-manage-xxl-client/client.err.log
+hospital-manage-xxl/hospital-manage-xxl-server/server.out.log
+hospital-manage-xxl/hospital-manage-xxl-server/server.err.log

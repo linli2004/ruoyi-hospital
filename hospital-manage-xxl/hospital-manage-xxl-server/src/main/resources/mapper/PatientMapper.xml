@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.hospital.manage.xxl.server.mapper.PatientMapper">
+
+    <select id="selectByPatientType" resultType="cn.iocoder.hospital.manage.xxl.server.entity.PatientDO">
+        SELECT * FROM biz_patient
+        WHERE patient_type = #{patientType}
+        AND deleted = 0
+        ORDER BY create_time DESC
+    </select>
+
+</mapper>

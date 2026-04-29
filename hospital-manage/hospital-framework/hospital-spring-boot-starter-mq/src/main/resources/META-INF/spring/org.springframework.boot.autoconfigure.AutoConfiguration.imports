@@ -1,0 +1,3 @@
+cn.iocoder.hospital.framework.mq.redis.config.hospitalRedisMQProducerAutoConfiguration
+cn.iocoder.hospital.framework.mq.redis.config.hospitalRedisMQConsumerAutoConfiguration
+cn.iocoder.hospital.framework.mq.rabbitmq.config.hospitalRabbitMQAutoConfiguration

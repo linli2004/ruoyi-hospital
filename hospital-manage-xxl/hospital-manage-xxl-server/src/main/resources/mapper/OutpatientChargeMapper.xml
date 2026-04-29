@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.hospital.manage.xxl.server.mapper.OutpatientChargeMapper">
+
+    <select id="selectByPatientId" resultType="cn.iocoder.hospital.manage.xxl.server.entity.OutpatientChargeDO">
+        SELECT * FROM biz_outpatient_charge
+        WHERE patient_id = #{patientId}
+        AND deleted = 0
+        ORDER BY charge_time DESC
+    </select>
+
+    <select id="selectByDateRange" resultType="cn.iocoder.hospital.manage.xxl.server.entity.OutpatientChargeDO">
+        SELECT * FROM biz_outpatient_charge
+        WHERE charge_time &gt;= #{startDate}
+        AND charge_time &lt; DATE_ADD(#{endDate}, INTERVAL 1 DAY)
+        AND deleted = 0
+        ORDER BY charge_time DESC
+    </select>
+
+</mapper>

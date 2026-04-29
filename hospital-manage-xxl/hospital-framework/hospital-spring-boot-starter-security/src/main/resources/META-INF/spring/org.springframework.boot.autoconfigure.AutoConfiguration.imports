@@ -1,0 +1,3 @@
+cn.iocoder.hospital.framework.security.config.hospitalSecurityAutoConfiguration
+cn.iocoder.hospital.framework.security.config.hospitalWebSecurityConfigurerAdapter
+cn.iocoder.hospital.framework.operatelog.config.hospitalOperateLogConfiguration

@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: hospital-manage-xxl-client
+  profiles:
+    active: local
+  main:
+    allow-circular-references: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: true
+      write-date-timestamps-as-nanoseconds: false
+      write-durations-as-timestamps: true
+      fail-on-empty-beans: false
+
+server:
+  port: ${SERVER_PORT:8091}
+  servlet:
+    encoding:
+      enabled: true
+      charset: UTF-8
+      force: true
+
+hospital:
+  api-encrypt:
+    enable: false
+  tenant:
+    enable: false
+
+xxl:
+  conf:
+    admin:
+      address: ${XXL_CONF_ADMIN_ADDRESS:http://localhost:8080/xxl-conf-admin}
+      accesstoken: ${XXL_CONF_ADMIN_ACCESSTOKEN:defaultaccesstoken}
+  rpc:
+    base:
+      env: ${XXL_RPC_BASE_ENV:test}
+      appname: ${XXL_RPC_BASE_APPNAME:hospital-manage-xxl-client}
+    direct:
+      server-address: ${XXL_RPC_DIRECT_SERVER_ADDRESS:}
+      server-appname: ${XXL_RPC_DIRECT_SERVER_APPNAME:hospital-manage-xxl-server}
+    provider:
+      enable: false
+    invoker:
+      enable: true
+      client: com.xxl.rpc.core.remoting.impl.netty.client.NettyClient
+      serializer: com.xxl.rpc.core.serializer.impl.JsonbSerializer
+      serializerAllowPackageList: com,org,io,cn
+
+logging:
+  level:
+    root: INFO
+    cn.iocoder.hospital.manage.xxl: INFO

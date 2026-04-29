@@ -1,0 +1,32 @@
+# Build outputs
+target/
+**/target/
+dependency-reduced-pom.xml
+
+# Runtime logs and local process files
+runtime-logs/
+*.log
+*.pid
+
+# IDE
+.idea/
+.settings/
+.project
+*.iml
+
+# Local Maven/cache folders
+.m2/
+.m2repo/
+
+# Frontend
+node_modules/
+dist/
+.pnpm-store/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary migration/debug folders
+temp-*/
+tools/tmp/

@@ -1,0 +1,7 @@
+cn.iocoder.hospital.framework.apilog.config.hospitalApiLogAutoConfiguration
+cn.iocoder.hospital.framework.jackson.config.hospitalJacksonAutoConfiguration
+cn.iocoder.hospital.framework.swagger.config.hospitalSwaggerAutoConfiguration
+cn.iocoder.hospital.framework.web.config.hospitalWebAutoConfiguration
+cn.iocoder.hospital.framework.xss.config.hospitalXssAutoConfiguration
+cn.iocoder.hospital.framework.banner.config.hospitalBannerAutoConfiguration
+cn.iocoder.hospital.framework.encrypt.config.hospitalApiEncryptAutoConfiguration

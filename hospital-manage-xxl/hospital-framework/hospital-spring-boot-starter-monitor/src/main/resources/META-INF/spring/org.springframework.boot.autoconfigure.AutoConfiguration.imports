@@ -1,0 +1,2 @@
+cn.iocoder.hospital.framework.tracer.config.hospitalTracerAutoConfiguration
+cn.iocoder.hospital.framework.tracer.config.hospitalMetricsAutoConfiguration

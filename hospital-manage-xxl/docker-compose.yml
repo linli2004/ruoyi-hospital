@@ -1,0 +1,77 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: hospital-manage-xxl-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-200433}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-hospital_manage}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./sql/hospital_manage_init.sql:/docker-entrypoint-initdb.d/01_hospital_manage_init.sql:ro
+      - ./sql/seed_each_table_5_rows.sql:/docker-entrypoint-initdb.d/02_seed_each_table_5_rows.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p$${MYSQL_ROOT_PASSWORD} --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    restart: unless-stopped
+
+  hospital-server:
+    build:
+      context: ..
+      dockerfile: hospital-manage-xxl/docker/server.Dockerfile
+    container_name: hospital-manage-xxl-server
+    environment:
+      SERVER_PORT: 8090
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-hospital_manage}?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_ROOT_PASSWORD:-200433}
+      XXL_CONF_ADMIN_ADDRESS: ${XXL_CONF_ADMIN_ADDRESS:-}
+      XXL_CONF_ADMIN_ACCESSTOKEN: ${XXL_CONF_ADMIN_ACCESSTOKEN:-defaultaccesstoken}
+      XXL_RPC_PROVIDER_ADDRESS: hospital-server:7080
+      XXL_RPC_PROVIDER_PORT: 7080
+    ports:
+      - "${SERVER_HTTP_PORT:-8090}:8090"
+      - "${SERVER_RPC_PORT:-7080}:7080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+    restart: unless-stopped
+
+  hospital-client:
+    build:
+      context: ..
+      dockerfile: hospital-manage-xxl/docker/client.Dockerfile
+    container_name: hospital-manage-xxl-client
+    environment:
+      SERVER_PORT: 8091
+      XXL_CONF_ADMIN_ADDRESS: ${XXL_CONF_ADMIN_ADDRESS:-}
+      XXL_CONF_ADMIN_ACCESSTOKEN: ${XXL_CONF_ADMIN_ACCESSTOKEN:-defaultaccesstoken}
+      XXL_RPC_DIRECT_SERVER_ADDRESS: hospital-server:7080
+      XXL_RPC_DIRECT_SERVER_APPNAME: hospital-manage-xxl-server
+    ports:
+      - "${CLIENT_HTTP_PORT:-8091}:8091"
+    depends_on:
+      - hospital-server
+    restart: unless-stopped
+
+  hospital-ui:
+    build:
+      context: ..
+      dockerfile: hospital-manage-xxl/docker/frontend.Dockerfile
+    container_name: hospital-manage-xxl-ui
+    ports:
+      - "${UI_HTTP_PORT:-3000}:80"
+    depends_on:
+      - hospital-client
+    restart: unless-stopped
+
+volumes:
+  mysql-data:

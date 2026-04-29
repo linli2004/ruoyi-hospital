@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.hospital.manage.xxl.server.mapper.DrugMapper">
+
+    <select id="selectByCategory" resultType="cn.iocoder.hospital.manage.xxl.server.entity.DrugDO">
+        SELECT * FROM biz_drug
+        WHERE category = #{category}
+        AND deleted = 0
+        ORDER BY drug_name ASC
+    </select>
+
+    <select id="selectLowStock" resultType="cn.iocoder.hospital.manage.xxl.server.entity.DrugDO">
+        SELECT * FROM biz_drug
+        WHERE stock_quantity &lt;= min_stock
+        AND deleted = 0
+        ORDER BY stock_quantity ASC
+    </select>
+
+    <update id="updateStockQuantity">
+        UPDATE biz_drug
+        SET stock_quantity = stock_quantity + #{quantity},
+            update_time = NOW()
+        WHERE drug_id = #{drugId}
+        AND deleted = 0
+    </update>
+
+</mapper>

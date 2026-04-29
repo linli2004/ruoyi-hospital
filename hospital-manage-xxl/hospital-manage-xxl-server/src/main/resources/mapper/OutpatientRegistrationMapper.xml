@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="cn.iocoder.hospital.manage.xxl.server.mapper.OutpatientRegistrationMapper">
+    <select id="selectByDate" resultType="cn.iocoder.hospital.manage.xxl.server.entity.OutpatientRegistrationDO">
+        SELECT * FROM biz_outpatient_registration WHERE DATE(registration_time) = #{date} AND deleted = 0 ORDER BY registration_time DESC
+    </select>
+    <select id="selectByDeptId" resultType="cn.iocoder.hospital.manage.xxl.server.entity.OutpatientRegistrationDO">
+        SELECT * FROM biz_outpatient_registration WHERE dept_id = #{deptId} AND deleted = 0 ORDER BY registration_time DESC
+    </select>
+</mapper>
