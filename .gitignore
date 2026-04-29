@@ -5,6 +5,9 @@
 # for idea
 *.iml
 /.idea
+/.vscode
+/.pnpm-store
+node_modules/
 */target
 **/target
 .DS_Store
